@@ -14,6 +14,14 @@ Legenda da coluna "Arquivo": ✔ = PDF nesta pasta · 🔗 = baixar pelo link (m
 | Lara Resende, "Eu Acuso: uma proposta para eliminar os juros absurdos", Substack, 25/09/2026 | H | ✔ (página salva em PDF) |
 | Nogueira Batista Jr., "Choque… nos outros", CartaCapital, 29/10/2026 | H | ✔ (página salva em PDF) |
 
+Os três textos de proposta também estão em texto limpo, com link de origem, em `00 Textos-âncora/textos/` (coletados em 04/11/2026):
+
+- [Salto e Garrote (2026) - Proposta 2+4.md](00%20Textos-âncora/textos/Salto%20e%20Garrote%20(2026)%20-%20Proposta%202+4.md): [Blog do IBRE](https://blogdoibre.fgv.br/posts/consideracoes-tecnicas-sobre-proposta-24) ([página do autor](https://blogdoibre.fgv.br/autores/felipe-salto)). Fórmulas, gráficos e Tabela 1 em `textos/figuras/`; a Tabela 1 (simulação 2+4 × Focus) está transcrita.
+- [Lara Resende (2026) - Eu Acuso.md](00%20Textos-âncora/textos/Lara%20Resende%20(2026)%20-%20Eu%20Acuso.md): [A Terra é Redonda](https://aterraeredonda.com.br/eu-acuso/). O site bloqueia acesso automatizado; o texto veio da versão do Substack.
+- [Nogueira Batista Jr. (2026) - Choque nos outros.md](00%20Textos-âncora/textos/Nogueira%20Batista%20Jr.%20(2026)%20-%20Choque%20nos%20outros.md): [CartaCapital](https://www.cartacapital.com.br/carta-capital/choque-nos-outros/).
+
+Os dados usados nesses textos estão no painel `painel_fiscal/` (séries em `data/fiscal/`, atualizadas por `python src/painel_fiscal_dados.py`).
+
 ## 01 · Fundamentos: aritmética e contabilidade da dívida
 
 | Referência | Viés | Arquivo |
