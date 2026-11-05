@@ -2,517 +2,502 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: faixa azul-marinho de abertura, cartões de entrada e seções empilhadas (gráfico + "no debate"), como o Explorador do Sebrae */
+/* Layout: cabeçalho fixo; abertura discreta; menu lateral fixo que acompanha a rolagem + coluna de conteúdo; notas técnicas em painel sobreposto */
 :root {
-  --navy-950: #070d26; --navy-900: #081032; --navy-800: #0b2574; --blue: #2a4fda; --sky: #65b7fb; --sky-soft: #b2dbfd;
-  --bg: #f4f6fc; --surface: #ffffff; --surface-2: #eef2fd; --ink: #101d55; --ink-2: #44507a; --muted: #6c7699;
-  --line: #d9e0f2; --grid: #e6eaf6; --focus: #2a4fda;
-  --s1: #2a4fda; --s2: #e07a2f; --s3: #14907c; --s4: #8a6400; --s5: #b0479a; --ref: #8c95b3;
-  --heat-lo: #eef2fd; --heat-hi: #0b2574; --band: rgba(42, 79, 218, .06);
-  --f-display: "Merriweather Sans", "Segoe UI", Arial, sans-serif;
-  --f-body: "Merriweather Sans", "Segoe UI", Arial, sans-serif;
+  --bg: #e8ebf0; --bg-2: #dfe4eb; --surface: #f6f7f9; --surface-2: #eceff3;
+  --ink: #1e293b; --ink-2: #475569; --muted: #6b7686; --line: #d2d8e0; --grid: #dfe3e9;
+  --accent: #2f5b8f; --accent-ink: #ffffff; --accent-soft: #dde6f1;
+  --s1: #2f62a3; --s2: #c0773a; --s3: #16917c; --s4: #9a7420; --s5: #9a5394; --ref: #8a94a3;
+  --heat-lo: #eef1f5; --heat-hi: #2f5b8f; --veu: rgba(30, 41, 59, .42);
+  --f-sans: "Montserrat", "Segoe UI", Arial, sans-serif;
   --f-mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
-  --r: 10px;
+  --r: 8px; --topo: 60px;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #060b20; --surface: #0c1433; --surface-2: #111b42; --ink: #e7ecff; --ink-2: #aeb8dc; --muted: #8791b8;
-  --line: #1f2b5e; --grid: #18234e; --focus: #8aa2ff;
-  --s1: #5b78ee; --s2: #d07232; --s3: #22a088; --s4: #b38a22; --s5: #c561b2; --ref: #6c7699;
-  --heat-lo: #111b42; --heat-hi: #8aa2ff; --band: rgba(138, 162, 255, .07); color-scheme: dark } }
+  --bg: #11161e; --bg-2: #161d27; --surface: #1b2330; --surface-2: #222b3a;
+  --ink: #e4e9f0; --ink-2: #b2bccb; --muted: #8a95a6; --line: #2c3646; --grid: #263040;
+  --accent: #7ea2d6; --accent-ink: #11161e; --accent-soft: #24324a;
+  --s1: #5b86cc; --s2: #bd7639; --s3: #21a08a; --s4: #a8822a; --s5: #ad62a6; --ref: #738096;
+  --heat-lo: #222b3a; --heat-hi: #7ea2d6; --veu: rgba(5, 8, 12, .6); color-scheme: dark } }
 :root[data-theme="dark"] {
-  --bg: #060b20; --surface: #0c1433; --surface-2: #111b42; --ink: #e7ecff; --ink-2: #aeb8dc; --muted: #8791b8;
-  --line: #1f2b5e; --grid: #18234e; --focus: #8aa2ff;
-  --s1: #5b78ee; --s2: #d07232; --s3: #22a088; --s4: #b38a22; --s5: #c561b2; --ref: #6c7699;
-  --heat-lo: #111b42; --heat-hi: #8aa2ff; --band: rgba(138, 162, 255, .07); color-scheme: dark }
+  --bg: #11161e; --bg-2: #161d27; --surface: #1b2330; --surface-2: #222b3a;
+  --ink: #e4e9f0; --ink-2: #b2bccb; --muted: #8a95a6; --line: #2c3646; --grid: #263040;
+  --accent: #7ea2d6; --accent-ink: #11161e; --accent-soft: #24324a;
+  --s1: #5b86cc; --s2: #bd7639; --s3: #21a08a; --s4: #a8822a; --s5: #ad62a6; --ref: #738096;
+  --heat-lo: #222b3a; --heat-hi: #7ea2d6; --veu: rgba(5, 8, 12, .6); color-scheme: dark }
 
 * { box-sizing: border-box }
-html { scroll-behavior: smooth; scroll-padding-top: 72px }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topo) + 20px) }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
-body { background: var(--bg); color: var(--ink); font: 15px/1.6 var(--f-body); margin: 0 }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--navy-900) }
+body { background: var(--bg); color: var(--ink); font: 14.5px/1.6 var(--f-sans); margin: 0 }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface) }
+body.travado { overflow: hidden }
 a { color: inherit }
-:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px }
-.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+button { font-family: inherit }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.wrap { max-width: 1320px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)) }
 .num { font-variant-numeric: tabular-nums }
+.cod { font: 400 12px var(--f-mono); color: var(--muted) }
 
-/* topo */
-.topo { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--navy-900); color: #fff; border-bottom: 1px solid rgba(255,255,255,.08) }
-.topo .wrap { display: flex; align-items: center; gap: 24px; min-height: 56px; padding-block: 6px }
-.marca { font: 800 15px/1.1 var(--f-display); letter-spacing: .01em; white-space: nowrap; text-decoration: none }
-.marca span { color: var(--sky); font-weight: 600 }
-.topo nav { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; min-width: 0 }
-.topo nav::-webkit-scrollbar { display: none }
-.topo nav a { font-size: 13px; color: #c9d3f5; text-decoration: none; padding: 6px 10px; border-radius: 6px; white-space: nowrap }
-.topo nav a:hover { background: rgba(255,255,255,.08); color: #fff }
+/* cabeçalho */
+.topo { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line) }
+.topo .wrap { display: flex; align-items: center; gap: 20px; min-height: var(--topo); padding-block: 8px }
+.marca { display: grid; gap: 1px; text-decoration: none; margin-right: auto; min-width: 0 }
+.marca b { font: 700 15px/1.2 var(--f-sans); color: var(--accent); letter-spacing: .01em }
+.marca span { font-size: 12px; color: var(--muted) }
+.topo .ref { font-size: 12px; color: var(--muted); white-space: nowrap }
+.btn-topo { display: inline-flex; align-items: center; gap: 8px; font: 600 13px/1 var(--f-sans); color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 9px 13px; cursor: pointer; white-space: nowrap }
+.btn-topo:hover { border-color: var(--accent); color: var(--accent) }
+.btn-topo svg { width: 16px; height: 16px; flex: none }
 
 /* abertura */
-.hero { background: radial-gradient(1200px 500px at 85% -10%, #1a3aa8 0%, transparent 60%), linear-gradient(180deg, var(--navy-900), var(--navy-800)); color: #fff }
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-block: 64px 72px }
-.eyebrow { font: 600 12px/1 var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: var(--sky) }
-.hero h1 { font: 800 clamp(30px, 4.4vw, 48px)/1.12 var(--f-display); margin: 14px 0 12px; text-wrap: balance }
-.hero h1 em { font-style: normal; color: var(--sky-soft); font-weight: 600; display: block; font-size: .62em; margin-top: 10px; line-height: 1.3 }
-.hero p.lede { color: #c9d3f5; max-width: 56ch; margin: 0 0 28px }
-.botoes { display: flex; flex-wrap: wrap; gap: 12px }
-.btn { display: inline-flex; align-items: center; gap: 8px; font: 700 14px/1 var(--f-body); padding: 13px 20px; border-radius: 999px; text-decoration: none; border: 1.5px solid transparent; cursor: pointer }
-.btn-p { background: var(--sky); color: var(--navy-900) }
-.btn-p:hover { background: #8cc9fc }
-.btn-s { border-color: rgba(255,255,255,.35); color: #fff; background: transparent }
-.btn-s:hover { border-color: #fff }
-.identidade { background: rgba(7, 13, 38, .55); border: 1px solid rgba(178, 219, 253, .22); border-radius: 14px; padding: 24px }
-.identidade .rot { font-size: 12px; color: var(--sky-soft); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 14px }
-.formula { font: 500 clamp(17px, 2.1vw, 21px)/1.4 var(--f-mono); color: #fff; margin-bottom: 18px }
-.formula sub { font-size: .6em }
-.termos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px }
-.termo { border-top: 2px solid var(--sky); padding-top: 8px }
-.termo b { display: block; font: 800 24px/1.1 var(--f-display); color: #fff }
-.termo small { display: block; color: #c9d3f5; font-size: 12px; line-height: 1.35; margin-top: 4px }
-.identidade .nota { font-size: 12.5px; color: #c9d3f5; margin: 16px 0 0; line-height: 1.5 }
+.hero { background: linear-gradient(180deg, var(--bg-2), var(--bg)); border-bottom: 1px solid var(--line) }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 40px; align-items: center; padding-block: 40px 44px }
+.kicker { font: 600 11.5px/1 var(--f-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted) }
+.hero h1 { font: 700 clamp(26px, 3.4vw, 38px)/1.15 var(--f-sans); margin: 12px 0 8px; text-wrap: balance; letter-spacing: -.01em }
+.hero .subt { font: 500 clamp(15px, 1.6vw, 18px)/1.4 var(--f-sans); color: var(--accent); margin: 0 0 14px; text-wrap: balance }
+.hero p.lede { color: var(--ink-2); max-width: 62ch; margin: 0 }
+.identidade { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 20px 22px }
+.identidade .rot { font: 600 11.5px/1 var(--f-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px }
+.formula { font: 500 clamp(16px, 1.8vw, 19px)/1.4 var(--f-mono); color: var(--ink); margin-bottom: 16px }
+.termos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px }
+.termo { border-top: 2px solid var(--line); padding-top: 8px }
+.termo b { display: block; font: 700 22px/1.1 var(--f-sans); color: var(--accent) }
+.termo small { display: block; color: var(--muted); font-size: 11.5px; line-height: 1.35; margin-top: 4px }
+.identidade .nota { font-size: 12.5px; color: var(--ink-2); margin: 14px 0 0; line-height: 1.5 }
 
-/* cartões de entrada */
-.entrada { padding-block: 48px 8px }
-.entrada h2 { font: 800 24px/1.2 var(--f-display); margin: 0 0 20px; text-wrap: balance }
-.cartoes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px }
-.cartao { display: grid; gap: 6px; text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 18px 16px; transition: border-color .15s, transform .15s }
-.cartao:hover { border-color: var(--blue); transform: translateY(-2px) }
-@media (prefers-reduced-motion: reduce) { .cartao:hover { transform: none } }
-.cartao .k { font: 600 11.5px/1 var(--f-body); letter-spacing: .1em; text-transform: uppercase; color: var(--blue) }
-:root[data-theme="dark"] .cartao .k { color: var(--focus) }
-.cartao h3 { margin: 0; font: 700 17px/1.3 var(--f-display) }
-.cartao p { margin: 0; color: var(--ink-2); font-size: 13.5px; line-height: 1.5 }
+/* menu lateral + conteúdo */
+.layout { display: grid; grid-template-columns: 272px minmax(0, 1fr); gap: 36px; align-items: start; padding-block: 28px 0 }
+.menu { position: sticky; top: calc(var(--topo) + env(safe-area-inset-top, 0px) + 20px); max-height: calc(100vh - var(--topo) - 40px); overflow-y: auto; scrollbar-width: thin }
+.menu .kicker { display: block; margin: 4px 12px 12px }
+.menu ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px }
+.menu a, .menu button.item { display: grid; gap: 3px; width: 100%; text-align: left; text-decoration: none; background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 10px 12px; cursor: pointer; color: var(--ink-2); transition: background .15s, border-color .15s }
+.menu a:hover, .menu button.item:hover { background: var(--surface-2) }
+.menu .k { font: 600 10.5px/1 var(--f-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted) }
+.menu .t { font: 600 13.5px/1.35 var(--f-sans); color: var(--ink) }
+.menu .d { font-size: 12px; line-height: 1.45; color: var(--muted); display: none }
+.menu a[aria-current="true"] { background: var(--surface); border-color: var(--line) }
+.menu a[aria-current="true"] .t { color: var(--accent) }
+.menu a[aria-current="true"] .d { display: block }
+.menu .sep { height: 1px; background: var(--line); margin: 8px 12px }
+.menu .progresso { height: 2px; background: var(--line); margin: 14px 12px 0; border-radius: 2px; overflow: hidden }
+.menu .progresso i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s }
 
 /* seções */
-section.bloco { padding-block: 56px 8px }
-.cab { display: grid; gap: 8px; margin-bottom: 22px; max-width: 78ch }
-.cab .eyebrow { color: var(--blue) }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cab .eyebrow { color: var(--focus) } }
-:root[data-theme="dark"] .cab .eyebrow { color: var(--focus) }
-.cab h2 { font: 800 clamp(22px, 2.8vw, 30px)/1.2 var(--f-display); margin: 0; text-wrap: balance }
+main { min-width: 0 }
+section.bloco { padding-block: 8px 44px }
+section.bloco + section.bloco { border-top: 1px solid var(--line); padding-top: 40px }
+.cab { display: grid; gap: 8px; margin-bottom: 20px; max-width: 82ch }
+.cab h2 { font: 700 clamp(20px, 2.3vw, 25px)/1.25 var(--f-sans); margin: 0; text-wrap: balance; letter-spacing: -.005em }
 .cab p { margin: 0; color: var(--ink-2) }
 
 .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden }
-.kpi { background: var(--surface); padding: 16px 18px; display: grid; gap: 4px; align-content: start }
-.kpi .rot { font-size: 12.5px; color: var(--ink-2); line-height: 1.35 }
-.kpi .val { font: 800 28px/1.1 var(--f-display); font-variant-numeric: tabular-nums }
-.kpi .val small { font: 600 13px var(--f-body); color: var(--muted); margin-left: 3px }
-.kpi .meta { font-size: 12px; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; align-items: center }
-.chip { font: 500 11.5px/1 var(--f-mono); padding: 4px 7px; border-radius: 999px; background: var(--surface-2); color: var(--ink-2) }
+.kpi { background: var(--surface); padding: 15px 17px; display: grid; gap: 4px; align-content: start }
+.kpi .rot { font-size: 12px; color: var(--ink-2); line-height: 1.35 }
+.kpi .val { font: 700 25px/1.1 var(--f-sans); font-variant-numeric: tabular-nums; color: var(--ink) }
+.kpi .val small { font: 500 12px var(--f-sans); color: var(--muted); margin-left: 4px }
+.kpi .meta { font-size: 11.5px; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; align-items: center }
+.chip { font: 500 11px/1 var(--f-mono); padding: 4px 7px; border-radius: 999px; background: var(--surface-2); color: var(--ink-2) }
 
-.grade { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 18px; align-items: start }
+.grade { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 16px; align-items: start }
 .grade.par { grid-template-columns: repeat(2, minmax(0, 1fr)) }
-.painel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 18px 10px; min-width: 0 }
-.painel h3 { margin: 0 0 2px; font: 700 15.5px/1.35 var(--f-display) }
-.painel .sub { margin: 0 0 8px; font-size: 12.5px; color: var(--muted) }
-.grafico { width: 100%; height: 360px }
-.grafico.alto { height: 420px }
-.grafico.baixo { height: 300px }
-.fonte { font-size: 11.5px; color: var(--muted); margin: 6px 0 8px; line-height: 1.45 }
-.ctrl { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 6px }
-.ctrl button, .seg button { font: 600 12.5px/1 var(--f-body); color: var(--ink-2); background: var(--surface-2); border: 1px solid var(--line); padding: 7px 11px; border-radius: 999px; cursor: pointer }
-.ctrl button[aria-pressed="true"], .seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink) }
+.grade + .grade { margin-top: 16px }
+.painel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 16px 8px; min-width: 0 }
+.painel-cab { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 6px }
+.painel-cab > div { min-width: 0 }
+.painel h3 { margin: 0 0 2px; font: 600 14.5px/1.35 var(--f-sans) }
+.painel .sub { margin: 0; font-size: 12px; color: var(--muted) }
+.info { display: inline-flex; align-items: center; gap: 6px; flex: none; font: 600 12px/1 var(--f-sans); color: var(--ink-2); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px 6px 7px; cursor: pointer }
+.info:hover { color: var(--accent); border-color: var(--accent) }
+.info svg { width: 15px; height: 15px }
+.grafico { width: 100%; height: 350px }
+.grafico.alto { height: 410px }
+.grafico.baixo { height: 290px }
+.fonte { font-size: 11.5px; color: var(--muted); margin: 4px 0 8px; line-height: 1.45 }
+.ctrl { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px }
+.ctrl button, .seg button { font: 600 12px/1 var(--f-sans); color: var(--ink-2); background: var(--surface-2); border: 1px solid var(--line); padding: 7px 11px; border-radius: 999px; cursor: pointer }
+.ctrl button[aria-pressed="true"], .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent) }
 
-.debate { display: grid; gap: 12px; min-width: 0 }
-.debate > h3 { margin: 0; font: 600 12px/1 var(--f-body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted) }
-.voz { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px }
-.voz .quem { display: flex; align-items: center; gap: 8px; font: 700 13px/1.2 var(--f-display) }
-.voz .quem i { width: 9px; height: 9px; border-radius: 50%; flex: none }
-.voz .quem span { font: 400 11.5px var(--f-body); color: var(--muted) }
-.voz blockquote { margin: 8px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--ink) }
-.voz p { margin: 8px 0 0; font-size: 13px; line-height: 1.55; color: var(--ink-2) }
+.debate { display: grid; gap: 10px; min-width: 0 }
+.debate > h3 { margin: 2px 0 0; font: 600 11.5px/1 var(--f-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted) }
+.voz { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 13px 15px }
+.voz .quem { display: flex; align-items: center; gap: 8px; font: 600 12.5px/1.2 var(--f-sans) }
+.voz .quem i { width: 8px; height: 8px; border-radius: 50%; flex: none }
+.voz .quem span { font: 400 11.5px var(--f-sans); color: var(--muted) }
+.voz blockquote { margin: 8px 0 0; font-size: 13px; line-height: 1.55; color: var(--ink) }
+.voz p { margin: 8px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--ink-2) }
 
-/* aritmética */
-.calc { display: grid; gap: 14px }
+/* aritmética e simulador */
+.calc { display: grid; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px }
+.calc h3 { margin: 0; font: 600 14px var(--f-sans) }
+.calc hr { border: 0; border-top: 1px solid var(--line); margin: 2px 0 }
 .campo { display: grid; gap: 6px }
-.campo label { font-size: 13px; color: var(--ink-2); display: flex; justify-content: space-between; gap: 8px }
-.campo label output { font: 500 13px var(--f-mono); color: var(--ink) }
-input[type="range"] { width: 100%; accent-color: var(--blue) }
-.resultado { background: var(--navy-800); color: #fff; border-radius: var(--r); padding: 16px 18px }
-.resultado .rot { font-size: 12.5px; color: var(--sky-soft) }
-.resultado b { display: block; font: 800 34px/1.1 var(--f-display); margin: 4px 0 }
-.resultado small { color: #c9d3f5; font-size: 12.5px }
+.campo label { font-size: 12.5px; color: var(--ink-2); display: flex; justify-content: space-between; gap: 8px }
+.campo label output { font: 500 12.5px var(--f-mono); color: var(--ink) }
+input[type="range"] { width: 100%; accent-color: var(--accent) }
+.resultado { background: var(--accent-soft); border-radius: var(--r); padding: 14px 16px }
+.resultado .rot { font-size: 12px; color: var(--ink-2) }
+.resultado b { display: block; font: 700 30px/1.1 var(--f-sans); margin: 4px 0; color: var(--accent) }
+.resultado small { color: var(--ink-2); font-size: 12px }
 .seg { display: flex; flex-wrap: wrap; gap: 6px }
+.chk { display: flex; gap: 8px; align-items: center; font-size: 12.5px; color: var(--ink-2); margin-top: 8px }
 
-table { border-collapse: collapse; width: 100%; font-size: 13px }
+table { border-collapse: collapse; width: 100%; font-size: 12.5px }
 .tabela-x { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface) }
-th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top }
-th { font-weight: 600; color: var(--ink-2); font-size: 12px; background: var(--surface-2); white-space: nowrap }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top }
+th { font-weight: 600; color: var(--ink-2); font-size: 11.5px; background: var(--surface-2); white-space: nowrap }
 td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap }
 tr:last-child td { border-bottom: 0 }
-td .pt { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; vertical-align: 1px }
-.cod { font: 400 12px var(--f-mono); color: var(--muted) }
+td .pt { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; vertical-align: 1px }
 
-.propostas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px }
-.prop { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: var(--r); padding: 16px 18px; display: grid; gap: 8px; align-content: start }
-.prop h3 { margin: 0; font: 800 17px/1.25 var(--f-display) }
-.prop .autor { font-size: 12.5px; color: var(--muted); margin-top: -4px }
-.prop dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 13px }
+.propostas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px }
+.prop { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 15px 17px; display: grid; gap: 8px; align-content: start }
+.prop .nome { display: flex; align-items: center; gap: 8px }
+.prop .nome i { width: 9px; height: 9px; border-radius: 50%; flex: none }
+.prop h3 { margin: 0; font: 700 15px/1.25 var(--f-sans) }
+.prop .autor { font-size: 12px; color: var(--muted) }
+.prop dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 12.5px }
 .prop dt { color: var(--muted) }
 .prop dd { margin: 0 }
-.sim { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 18px; align-items: start }
-.sim .calc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px }
-.sim .calc h3 { margin: 0; font: 700 15px var(--f-display) }
-.sim .calc hr { border: 0; border-top: 1px solid var(--line); margin: 2px 0 }
-.chk { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--ink-2) }
+.sim { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 16px; align-items: start }
 
-.metodo { font-size: 13.5px; color: var(--ink-2); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 32px }
-.metodo h3 { font: 700 14px var(--f-display); color: var(--ink); margin: 10px 0 2px }
-.metodo p, .metodo ul { margin: 0 0 6px }
-.metodo ul { padding-left: 18px }
-footer { margin-top: 64px; background: var(--navy-900); color: #c9d3f5; font-size: 12.5px }
-footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between }
+/* painel de notas técnicas */
+.modal { position: fixed; inset: 0; z-index: 40; background: var(--veu); display: flex; align-items: center; justify-content: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)) }
+.modal[hidden] { display: none }
+.caixa { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; width: min(760px, 100%); max-height: min(86vh, 900px); display: flex; flex-direction: column; box-shadow: 0 24px 60px rgba(15, 23, 42, .25) }
+.caixa.larga { width: min(1040px, 100%) }
+.caixa-cab { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 18px 20px 14px; border-bottom: 1px solid var(--line) }
+.caixa-cab h2 { margin: 6px 0 0; font: 700 18px/1.3 var(--f-sans); text-wrap: balance }
+.fechar { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 6px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); cursor: pointer }
+.fechar:hover { color: var(--accent); border-color: var(--accent) }
+.fechar svg { width: 16px; height: 16px }
+.caixa-corpo { padding: 6px 20px 20px; overflow-y: auto; font-size: 13.5px; line-height: 1.6; color: var(--ink-2) }
+.notas { display: grid; grid-template-columns: 150px minmax(0, 1fr); margin: 0 }
+.notas dt { font: 600 11px/1.4 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 13px 0; border-bottom: 1px solid var(--line) }
+.notas dd { margin: 0; padding: 12px 0 12px 12px; border-bottom: 1px solid var(--line); color: var(--ink) }
+.notas dd:last-of-type, .notas dt:last-of-type { border-bottom: 0 }
+.notas p { margin: 0 0 6px } .notas p:last-child { margin: 0 }
+.notas ul { margin: 0; padding-left: 18px }
+.eq { font: 500 13px/1.5 var(--f-mono); background: var(--surface-2); border-radius: 6px; padding: 8px 10px; margin: 4px 0 6px; color: var(--ink); overflow-x: auto }
+.caixa-corpo .tabela-x { margin-top: 6px }
 
-@media (max-width: 960px) {
+footer { margin-top: 40px; border-top: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 12px }
+footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between }
+
+@media (max-width: 1080px) {
+  :root { --topo: 56px }
+  html { scroll-padding-top: calc(var(--topo) + 64px) }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 0 }
+  .menu { top: calc(var(--topo) + env(safe-area-inset-top, 0px)); z-index: 15; max-height: none; overflow: visible; background: var(--bg); margin: 0 calc(-1 * max(20px, env(safe-area-inset-left, 0px))); padding: 8px max(20px, env(safe-area-inset-left, 0px)); border-bottom: 1px solid var(--line) }
+  .menu > .kicker, .menu .progresso, .menu .d, .menu .k, .menu .sep { display: none !important }
+  .menu ol { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none }
+  .menu ol::-webkit-scrollbar { display: none }
+  .menu li { flex: none }
+  .menu a, .menu button.item { padding: 7px 11px; border-color: var(--line); background: var(--surface); white-space: nowrap }
+  .menu .t { font-size: 12.5px }
   .hero .wrap, .grade, .grade.par, .sim { grid-template-columns: minmax(0, 1fr) }
-  .hero .wrap { gap: 32px; padding-block: 44px 52px }
-  .cartoes, .propostas { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .propostas { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) }
-  .metodo { grid-template-columns: minmax(0, 1fr) }
 }
-@media (max-width: 600px) {
-  .cartoes, .propostas { grid-template-columns: minmax(0, 1fr) }
-  .marca span { display: none }
-  .grafico { height: 300px } .grafico.alto { height: 340px }
-  .kpi .val { font-size: 23px }
+@media (max-width: 640px) {
+  .propostas { grid-template-columns: minmax(0, 1fr) }
+  .topo .ref, .marca span, .btn-topo .txt { display: none }
+  .grafico { height: 290px } .grafico.alto { height: 330px }
+  .kpi .val { font-size: 21px }
   .termos { grid-template-columns: minmax(0, 1fr) }
+  .notas { grid-template-columns: minmax(0, 1fr) }
+  .notas dt { border-bottom: 0; padding-bottom: 0 }
+  .notas dd { padding-left: 0 }
 }
 </style>
 
 <header class="topo">
   <div class="wrap">
-    <a class="marca" href="#inicio">Explorador Fiscal <span>· contas públicas do Brasil</span></a>
-    <nav aria-label="Seções">
-      <a href="#panorama">Panorama</a>
-      <a href="#primario-juros">Primário e juros</a>
-      <a href="#divida">Dívida</a>
-      <a href="#custo">Custo da dívida</a>
-      <a href="#governo-central">Governo central</a>
-      <a href="#aritmetica">Aritmética</a>
-      <a href="#propostas">Propostas</a>
-      <a href="#tabela">Tabela</a>
-    </nav>
+    <a class="marca" href="#inicio"><b>Explorador Fiscal</b><span>Finanças públicas · Brasil</span></a>
+    <span class="ref" id="topo-ref">–</span>
+    <button type="button" class="btn-topo" id="abrir-series" aria-haspopup="dialog">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="1.5"/><path d="M2 6h12M2 9.5h12M6.5 6v7.5"/></svg>
+      <span class="txt">Séries de dados</span>
+    </button>
   </div>
 </header>
 
 <div class="hero" id="inicio">
   <div class="wrap">
     <div>
-      <div class="eyebrow">Explorador Fiscal</div>
-      <h1>Uma viagem pelas contas públicas do Brasil
-        <em>O que faz a dívida crescer, e o que cada proposta faz com ela</em></h1>
-      <p class="lede">Séries do Banco Central, do Tesouro e do IBGE organizadas em torno do debate de 2026 sobre ajuste fiscal e juros: a proposta 2+4 de Felipe Salto e Gabriel Garrote, o “Eu Acuso” de André Lara Resende e o “Choque… nos outros” de Paulo Nogueira Batista Jr.</p>
-      <div class="botoes">
-        <a class="btn btn-p" href="#panorama">Começar a explorar →</a>
-        <a class="btn btn-s" href="#propostas">Simular as propostas</a>
-      </div>
+      <div class="kicker">Explorador Fiscal · Conjuntura 2.0</div>
+      <h1>Finanças públicas do Brasil</h1>
+      <p class="subt">Resultado fiscal, dinâmica da dívida e custo de financiamento no debate de 2026</p>
+      <p class="lede">Séries do Banco Central, do Tesouro Nacional e do IBGE organizadas em torno de três propostas: a 2+4 (Felipe Salto e Gabriel Garrote), o “Eu Acuso” (André Lara Resende) e o “Choque… nos outros” (Paulo Nogueira Batista Jr.).</p>
     </div>
     <div class="identidade" aria-label="Dinâmica da dívida com os valores atuais">
-      <div class="rot">A conta que organiza o debate</div>
+      <div class="rot">Dinâmica da razão dívida/PIB</div>
       <div class="formula">Δd ≈ d · (i − γ)/(1 + γ) − s</div>
       <div class="termos">
-        <div class="termo"><b class="num" id="h-i">–</b><small>i · custo da dívida bruta, 12 meses</small></div>
-        <div class="termo"><b class="num" id="h-g">–</b><small>γ · crescimento do PIB nominal, 12 meses</small></div>
-        <div class="termo"><b class="num" id="h-s">–</b><small>s · resultado primário do setor público, % do PIB</small></div>
+        <div class="termo"><b class="num" id="h-i">–</b><small>i · taxa implícita da DBGG, 12 meses</small></div>
+        <div class="termo"><b class="num" id="h-g">–</b><small>γ · variação do PIB nominal, 12 meses</small></div>
+        <div class="termo"><b class="num" id="h-s">–</b><small>s · resultado primário, % do PIB, 12 meses</small></div>
       </div>
-      <p class="nota" id="h-nota">Com a dívida bruta em –% do PIB, a diferença entre i e γ empurra a dívida para cima mesmo com o primário perto de zero.</p>
+      <p class="nota" id="h-nota">–</p>
     </div>
   </div>
 </div>
 
-<div class="wrap">
-  <div class="entrada">
-    <h2>O que você quer entender?</h2>
-    <div class="cartoes">
-      <a class="cartao" href="#primario-juros"><span class="k">Resultado</span><h3>O déficit é de gasto ou de juros?</h3><p>Primário, juros e resultado nominal do setor público desde 2002, com as eleições marcadas.</p></a>
-      <a class="cartao" href="#divida"><span class="k">Estoque</span><h3>Dívida bruta, líquida e para onde vão</h3><p>DBGG e DLSP observadas, Focus até 2035 e os cenários da IFI e da proposta 2+4.</p></a>
-      <a class="cartao" href="#custo"><span class="k">Juros</span><h3>Quanto custa a dívida</h3><p>Taxa implícita, Selic, PIB nominal, juro real e a fatia da dívida atrelada à Selic.</p></a>
-      <a class="cartao" href="#governo-central"><span class="k">Orçamento</span><h3>Receita e despesa do governo central</h3><p>Receita líquida, despesa e sua composição em % do PIB desde 1997 (Tesouro, RTN).</p></a>
-      <a class="cartao" href="#aritmetica"><span class="k">Estabilização</span><h3>Que primário estabiliza a dívida?</h3><p>A fórmula usada por Salto e pela IFI, com o mapa juro real × crescimento.</p></a>
-      <a class="cartao" href="#propostas"><span class="k">Debate</span><h3>As três propostas lado a lado</h3><p>Simulador da trajetória da dívida até 2035, com parâmetros que você pode mudar.</p></a>
-    </div>
-  </div>
+<div class="wrap layout">
+  <aside class="menu" aria-label="Seções do painel">
+    <span class="kicker">Seções</span>
+    <ol id="menu">
+      <li><a href="#panorama"><span class="k">Panorama</span><span class="t">Indicadores-chave</span><span class="d">Dívida, resultado fiscal e custo de financiamento no último dado disponível.</span></a></li>
+      <li><a href="#primario-juros"><span class="k">NFSP</span><span class="t">Resultado primário e nominal do setor público</span><span class="d">Primário, juros nominais e resultado nominal acumulados em 12 meses, desde 2002.</span></a></li>
+      <li><a href="#divida"><span class="k">Estoque</span><span class="t">Dinâmica da dívida pública</span><span class="d">DBGG e DLSP observadas; projeções do Focus, da IFI e da proposta 2+4 até 2036.</span></a></li>
+      <li><a href="#custo"><span class="k">Juros</span><span class="t">Custo da dívida e juros</span><span class="d">Taxa implícita, Selic, PIB nominal, juro real ex-ante e composição por indexador.</span></a></li>
+      <li><a href="#governo-central"><span class="k">RTN</span><span class="t">Receitas e despesas primárias do Governo Central</span><span class="d">Receita líquida, despesa total e sua composição, % do PIB, desde 1997.</span></a></li>
+      <li><a href="#aritmetica"><span class="k">Sustentabilidade</span><span class="t">Superávit primário de estabilização</span><span class="d">Primário requerido por juro real e crescimento: s* = d(r − g)/(1 + g).</span></a></li>
+      <li><a href="#propostas"><span class="k">Cenários</span><span class="t">Cenários de política fiscal e monetária</span><span class="d">Trajetória simulada da DBGG até 2035 sob as três propostas e um cenário próprio.</span></a></li>
+      <li class="sep" aria-hidden="true"></li>
+      <li><button type="button" class="item" id="abrir-metodo" aria-haspopup="dialog"><span class="k">Notas técnicas</span><span class="t">Metodologia e fontes</span></button></li>
+    </ol>
+    <div class="progresso" aria-hidden="true"><i id="progresso"></i></div>
+  </aside>
 
-  <!-- PANORAMA -->
-  <section class="bloco" id="panorama">
-    <div class="cab">
-      <span class="eyebrow">Panorama</span>
-      <h2>Primário perto de zero, juros perto de 9% do PIB</h2>
-      <p id="pan-lede">Últimos dados disponíveis. Entre parênteses, a variação em relação a doze meses antes.</p>
-    </div>
-    <div class="kpis" id="kpis"></div>
-  </section>
+  <main>
+    <!-- PANORAMA -->
+    <section class="bloco" id="panorama">
+      <div class="cab">
+        <span class="kicker">Panorama</span>
+        <h2>Indicadores-chave</h2>
+        <p>Último dado disponível de cada série. A variação compara com o mesmo mês do ano anterior, em pontos percentuais.</p>
+      </div>
+      <div class="kpis" id="kpis"></div>
+    </section>
 
-  <!-- PRIMÁRIO E JUROS -->
-  <section class="bloco" id="primario-juros">
-    <div class="cab">
-      <span class="eyebrow">Resultado do setor público</span>
-      <h2>O déficit nominal é quase todo juros</h2>
-      <p>Resultados do setor público consolidado acumulados em 12 meses, em % do PIB. Valores negativos são déficit; os juros entram com sinal negativo, como despesa. As linhas verticais marcam outubro dos anos de eleição geral.</p>
-    </div>
-    <div class="grade">
-      <div class="painel">
-        <h3>Resultado primário, juros e resultado nominal</h3>
-        <p class="sub">Setor público consolidado, % do PIB, acumulado em 12 meses</p>
-        <div class="grafico alto" id="g-nfsp" role="img" aria-label="Gráfico de linhas do resultado primário, dos juros e do resultado nominal"></div>
-        <p class="fonte">Fonte: BCB/SGS 5793, 5760 e 5727 (NFSP sem desvalorização cambial). Sinal invertido em relação à NFSP. As mesmas séries do Gráfico 2 de Lara Resende.</p>
+    <!-- NFSP -->
+    <section class="bloco" id="primario-juros">
+      <div class="cab">
+        <span class="kicker">NFSP</span>
+        <h2>Resultado primário e nominal do setor público</h2>
+        <p>Setor público consolidado, acumulado em 12 meses, em % do PIB. A conta de juros responde pela maior parte do déficit nominal ao longo de toda a série; o resultado primário oscila em torno do equilíbrio fora dos episódios de 2015–2016 e 2020.</p>
       </div>
-      <div class="debate">
-        <h3>No debate</h3>
-        <div class="voz" style="--c: var(--s3)"><div class="quem"><i style="background: var(--s3)"></i>Nogueira Batista Jr. <span>CartaCapital</span></div>
-          <blockquote>“o déficit primário é de apenas 0,6%. O que pesa é a carga líquida de juros, de 8,9%.”</blockquote></div>
-        <div class="voz"><div class="quem"><i style="background: var(--s2)"></i>Lara Resende <span>Eu Acuso</span></div>
-          <blockquote>“Quando se exclui o serviço da dívida, as contas estão praticamente equilibradas.”</blockquote></div>
-        <div class="voz"><div class="quem"><i style="background: var(--s1)"></i>Salto e Garrote <span>Blog do IBRE</span></div>
-          <p>Partem de um déficit <em>estrutural</em> de cerca de 0,8% do PIB, maior que o observado, e calculam “um ajuste de 2,7% do PIB no médio prazo para estabilizar a dívida”.</p></div>
-      </div>
-    </div>
-    <div class="grade par" style="margin-top: 18px">
-      <div class="painel">
-        <h3>Quem faz o primário</h3>
-        <p class="sub">Resultado primário por esfera, % do PIB, 12 meses</p>
-        <div class="grafico baixo" id="g-esferas" role="img" aria-label="Resultado primário do Governo Federal sem INSS, do INSS, dos governos regionais e das estatais"></div>
-        <p class="fonte">Fonte: BCB/SGS 7869, 7870, 5786 e 5789. O Tesouro tem superávit; a previdência (INSS) tem déficit.</p>
-      </div>
-      <div class="painel">
-        <h3>Os dois componentes do déficit nominal</h3>
-        <p class="sub">Juros nominais e déficit primário, % do PIB, 12 meses</p>
-        <div class="grafico baixo" id="g-juros-dec" role="img" aria-label="Juros nominais e déficit primário do setor público"></div>
-        <p class="fonte">Fonte: BCB/SGS 5760 e 5793. Aqui o déficit é positivo: o nominal é a soma das duas linhas.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- DÍVIDA -->
-  <section class="bloco" id="divida">
-    <div class="cab">
-      <span class="eyebrow">Estoque da dívida</span>
-      <h2>A dívida bruta sobe desde 2022, e o mercado espera que passe de 100% do PIB</h2>
-      <p>DBGG e DLSP mensais e as trajetórias projetadas. O Focus é a mediana do mercado; a IFI simula o efeito de um juro neutro mais alto; Salto e Garrote ilustram a proposta 2+4.</p>
-    </div>
-    <div class="grade">
-      <div class="painel">
-        <h3>Dívida bruta e líquida, observadas e projetadas</h3>
-        <p class="sub">% do PIB. Projeções em valores de fim de ano</p>
-        <div class="ctrl" id="ctrl-divida" role="group" aria-label="Projeções exibidas">
-          <button type="button" data-k="focus" aria-pressed="true">Focus</button>
-          <button type="button" data-k="s24" aria-pressed="true">Proposta 2+4</button>
-          <button type="button" data-k="ifi" aria-pressed="true">IFI (RAF 117)</button>
+      <div class="grade">
+        <div class="painel">
+          <div class="painel-cab"><div><h3>Resultado primário, juros nominais e resultado nominal</h3><p class="sub">Setor público consolidado, % do PIB, 12 meses</p></div><button type="button" class="info" data-metodo="g-nfsp"></button></div>
+          <div class="grafico alto" id="g-nfsp" role="img" aria-label="Resultado primário, juros nominais e resultado nominal do setor público"></div>
+          <p class="fonte">Fonte: BCB/SGS 5793, 5760 e 5727.</p>
         </div>
-        <div class="grafico alto" id="g-divida" role="img" aria-label="Dívida bruta e líquida observadas desde 2006 e projeções até 2036"></div>
-        <p class="fonte" id="f-divida">Fonte: BCB/SGS 13762 e 4513; Focus; Salto e Garrote (2026), Tabela 1; IFI, RAF 117, Tabela 21.</p>
-      </div>
-      <div class="debate">
-        <h3>No debate</h3>
-        <div class="voz"><div class="quem"><i style="background: var(--s3)"></i>Nogueira Batista Jr.</div>
-          <blockquote>“a variável mais relevante é a dívida líquida do setor público, que deduz da dívida bruta os ativos do setor público.”</blockquote></div>
-        <div class="voz"><div class="quem"><i style="background: var(--s2)"></i>Lara Resende</div>
-          <p>A dívida é alta, mas “quase que integralmente em moeda nacional e nas mãos de residentes no país”.</p></div>
-        <div class="voz"><div class="quem"><i style="background: var(--s1)"></i>Salto e Garrote</div>
-          <p>Com a 2+4, a DBGG subiria até 91,5% do PIB, se estabilizaria em 2030 e chegaria a 88% em 2035, 14,2 pontos abaixo do Focus.</p></div>
-        <div class="voz"><div class="quem"><i style="background: var(--ref)"></i>IFI <span>RAF 117</span></div>
-          <blockquote>“cada ponto de juro real a mais acrescenta aproximadamente 9 pontos de PIB à dívida em 2036.”</blockquote></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CUSTO -->
-  <section class="bloco" id="custo">
-    <div class="cab">
-      <span class="eyebrow">Custo da dívida</span>
-      <h2>A dívida paga 13% ao ano; o PIB nominal cresce 7%</h2>
-      <p>Quando o custo médio da dívida (i) supera o crescimento nominal da economia (γ), a relação dívida/PIB sobe sozinha. É o ponto em que as três propostas concordam no diagnóstico e divergem no remédio.</p>
-    </div>
-    <div class="grade">
-      <div class="painel">
-        <h3>Custo da dívida, Selic e crescimento nominal</h3>
-        <p class="sub">% em 12 meses</p>
-        <div class="grafico" id="g-custo" role="img" aria-label="Taxa implícita da dívida bruta, Selic acumulada em 12 meses e variação do PIB nominal"></div>
-        <p class="fonte">Fonte: BCB, tabela especial de taxas implícitas (Tximplnp.xlsx); BCB/SGS 4189 e 4382 (cálculo). A taxa implícita é a apurada pelo BC para a DBGG, não o custo médio da DPMFi do Tesouro (12,68% em junho, citado por Lara Resende).</p>
-      </div>
-      <div class="debate">
-        <h3>No debate</h3>
-        <div class="voz"><div class="quem"><i style="background: var(--s2)"></i>Lara Resende</div>
-          <blockquote>“A redução do juro básico é a solução do desequilíbrio fiscal.”</blockquote>
-          <p>Propõe levar a Selic a cerca de 7,5% em 12 meses e depois ao crescimento nominal potencial (≈ 5,5%), sob um Conselho Fiscal e Monetário Nacional.</p></div>
-        <div class="voz"><div class="quem"><i style="background: var(--s3)"></i>Nogueira Batista Jr.</div>
-          <blockquote>“Uma taxa de juros substancialmente menor, digamos na faixa de 8% em termos nominais, provocaria uma grande redução do déficit público”</blockquote></div>
-        <div class="voz"><div class="quem"><i style="background: var(--s1)"></i>Salto e Garrote</div>
-          <p>Os juros só caem de forma duradoura com um plano fiscal crível: “não basta alterar os parâmetros das regras em vigor”.</p></div>
-      </div>
-    </div>
-    <div class="grade par" style="margin-top: 18px">
-      <div class="painel">
-        <h3>Juro real ex-ante e as estimativas de juro neutro</h3>
-        <p class="sub">Selic ÷ IPCA esperado para 12 meses (Focus), % a.a.</p>
-        <div class="grafico" id="g-real" role="img" aria-label="Juro real ex-ante desde 2002 com linhas de referência do juro neutro"></div>
-        <p class="fonte">Fonte: BCB/SGS 4189 e Focus (cálculo). Referências: IFI, RAF 117 (mediana de 25 medidas, 3º tri/2026); BCB, Relatório de Inflação de jun/2023, usado por Salto e Garrote.</p>
-      </div>
-      <div class="painel">
-        <h3>Por que o corte de juros chega rápido à dívida</h3>
-        <p class="sub">Dívida mobiliária federal por indexador, % do total</p>
-        <div class="grafico" id="g-index" role="img" aria-label="Composição da dívida mobiliária federal por indexador"></div>
-        <p class="fonte">Fonte: BCB/SGS 4173–4180. A fatia em IPCA é calculada como resíduo. Lara Resende: “mais da metade da dívida está em LFTs”.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- GOVERNO CENTRAL -->
-  <section class="bloco" id="governo-central">
-    <div class="cab">
-      <span class="eyebrow">Governo central</span>
-      <h2>Despesa em 19% do PIB, receita líquida em 18%</h2>
-      <p>Resultado do Tesouro Nacional (RTN), em % do PIB. O ponto de 2026 é o acumulado em 12 meses até o último mês publicado. Salto e Garrote propõem despesa em 17,2% e receita líquida em 19,2% do PIB até 2032.</p>
-    </div>
-    <div class="grade par">
-      <div class="painel">
-        <h3>Receita líquida e despesa total</h3>
-        <p class="sub">Governo central, % do PIB</p>
-        <div class="grafico" id="g-rtn" role="img" aria-label="Receita líquida e despesa total do governo central desde 1997 e trajetória proposta pela 2+4"></div>
-        <p class="fonte">Fonte: Tesouro Nacional, RTN (tabela 2.1-A e 1.1); Salto e Garrote (2026), Tabela 1.</p>
-      </div>
-      <div class="painel">
-        <h3>Composição da despesa</h3>
-        <p class="sub">Governo central, % do PIB</p>
-        <div class="grafico" id="g-desp" role="img" aria-label="Despesa do governo central por grupo desde 1997"></div>
-        <p class="fonte">Fonte: Tesouro Nacional, RTN. “Executivo sob programação” reúne discricionárias e obrigatórias com controle de fluxo.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ARITMÉTICA -->
-  <section class="bloco" id="aritmetica">
-    <div class="cab">
-      <span class="eyebrow">Aritmética da estabilização</span>
-      <h2>Que primário estabiliza a dívida?</h2>
-      <p>Em estado estacionário, o primário que mantém a dívida constante é <span class="num">s* = d · (r − g)/(1 + g)</span>, com d a dívida em % do PIB, r o juro real da dívida e g o crescimento real. É a conta de Salto e Garrote e da Tabela 22 da IFI.</p>
-    </div>
-    <div class="grade">
-      <div class="painel">
-        <h3>Primário que estabiliza a dívida, por juro real e crescimento</h3>
-        <p class="sub" id="heat-sub">% do PIB, com a dívida escolhida ao lado</p>
-        <div class="grafico alto" id="g-heat" role="img" aria-label="Mapa do primário que estabiliza a dívida por juro real e crescimento real"></div>
-        <p class="fonte">A IFI usa dívida de 78,6% do PIB (dez/2025) e chega a 2,1% com juro de 5% e crescimento de 2,3%, e a 2,9% com o juro neutro de 6,1%.</p>
-      </div>
-      <div class="calc">
-        <div class="seg" id="presets" role="group" aria-label="Leituras do debate"></div>
-        <div class="campo"><label for="c-d">Dívida bruta (% do PIB) <output id="o-d" for="c-d"></output></label><input type="range" id="c-d" min="60" max="110" step="0.1"></div>
-        <div class="campo"><label for="c-r">Juro real da dívida (% a.a.) <output id="o-r" for="c-r"></output></label><input type="range" id="c-r" min="0" max="10" step="0.05"></div>
-        <div class="campo"><label for="c-g">Crescimento real (% a.a.) <output id="o-g" for="c-g"></output></label><input type="range" id="c-g" min="0" max="4" step="0.05"></div>
-        <div class="resultado" aria-live="polite"><div class="rot">Primário que estabiliza a dívida</div><b class="num" id="o-s">–</b><small id="o-s-nota"></small></div>
-      </div>
-    </div>
-    <div class="tabela-x" style="margin-top: 18px">
-      <table>
-        <thead><tr><th>Leitura</th><th class="n">Dívida</th><th class="n">Juro real</th><th class="n">Crescimento</th><th class="n">Primário que estabiliza</th><th>De onde vêm os parâmetros</th></tr></thead>
-        <tbody id="t-presets"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- PROPOSTAS -->
-  <section class="bloco" id="propostas">
-    <div class="cab">
-      <span class="eyebrow">As propostas</span>
-      <h2>Três caminhos para a mesma dívida</h2>
-      <p>Todos querem juros menores. Divergem sobre o que vem primeiro: o ajuste do primário (Salto e Garrote), o corte da Selic (Lara Resende) ou os dois juntos, com primário modesto (Nogueira Batista Jr.).</p>
-    </div>
-    <div class="propostas">
-      <div class="prop" style="--c: var(--s1)"><h3>Proposta 2+4</h3><div class="autor">Felipe Salto e Gabriel Garrote · Blog do IBRE, 21/09/2026</div>
-        <dl><dt>Primário</dt><dd>superávit estrutural de 2% do PIB em 2032</dd><dt>Inflação</dt><dd>meta de 4%</dd><dt>Selic</dt><dd>cai a 8% em 2030 (juro real de 4%)</dd><dt>Como</dt><dd>2/3 em corte de gasto, 1/3 em receita; limite do arcabouço de 2,5% para 1,5%</dd></dl></div>
-      <div class="prop" style="--c: var(--s2)"><h3>Eu Acuso</h3><div class="autor">André Lara Resende · Substack, 25/09/2026</div>
-        <dl><dt>Primário</dt><dd>sem meta de superávit; o déficit já é pequeno</dd><dt>Inflação</dt><dd>meta de 3% mantida</dd><dt>Selic</dt><dd>≈ 7,5% em 12 meses; depois, crescimento nominal potencial (≈ 5,5%)</dd><dt>Como</dt><dd>Conselho Fiscal e Monetário Nacional; câmbio suavizado com reservas</dd></dl></div>
-      <div class="prop" style="--c: var(--s3)"><h3>Choque… nos outros</h3><div class="autor">Paulo Nogueira Batista Jr. · CartaCapital, 29/10/2026</div>
-        <dl><dt>Primário</dt><dd>0,5% a 1% do PIB, de forma gradual</dd><dt>Inflação</dt><dd>meta de 4%, via CMN</dd><dt>Selic</dt><dd>“na faixa de 8%” nominal</dd><dt>Como</dt><dd>tributar altas rendas, rever incentivos e emendas</dd></dl></div>
-    </div>
-    <div class="sim">
-      <div class="painel">
-        <h3>Dívida bruta até 2035 em cada caminho</h3>
-        <p class="sub">DBGG, % do PIB, fim de ano. Simulação com a mesma regra de juros para todos os cenários</p>
-        <label class="chk"><input type="checkbox" id="c-ref" checked> Mostrar as trajetórias publicadas (Focus e tabela da 2+4)</label>
-        <div class="grafico alto" id="g-sim" role="img" aria-label="Trajetória simulada da dívida bruta por cenário até 2035"></div>
-        <div class="tabela-x" style="margin: 6px 0 10px">
-          <table>
-            <thead><tr><th>Cenário</th><th class="n">Pico</th><th class="n">DBGG 2030</th><th class="n">DBGG 2035</th><th class="n">Juros 2035</th><th class="n">Nominal 2035</th></tr></thead>
-            <tbody id="t-sim"></tbody>
-          </table>
+        <div class="debate">
+          <h3>No debate</h3>
+          <div class="voz"><div class="quem"><i style="background: var(--s3)"></i>Nogueira Batista Jr. <span>CartaCapital</span></div>
+            <blockquote>“o déficit primário é de apenas 0,6%. O que pesa é a carga líquida de juros, de 8,9%.”</blockquote></div>
+          <div class="voz"><div class="quem"><i style="background: var(--s2)"></i>Lara Resende <span>Eu Acuso</span></div>
+            <blockquote>“Quando se exclui o serviço da dívida, as contas estão praticamente equilibradas.”</blockquote></div>
+          <div class="voz"><div class="quem"><i style="background: var(--s1)"></i>Salto e Garrote <span>Blog do IBRE</span></div>
+            <p>Partem de um déficit <em>estrutural</em> de cerca de 0,8% do PIB, superior ao observado, e estimam “um ajuste de 2,7% do PIB no médio prazo para estabilizar a dívida”.</p></div>
         </div>
-        <p class="fonte">Simulação deste painel, não dos autores: a dívida segue d<sub>t</sub> = d<sub>t−1</sub>(1 + i<sub>t</sub>)/(1 + γ<sub>t</sub>) − s<sub>t</sub>, e o custo da dívida se aproxima a cada ano da Selic mais um spread, i<sub>t</sub> = i<sub>t−1</sub> + ρ(Selic<sub>t</sub> + spread − i<sub>t−1</sub>). Ponto de partida: DBGG de fim de 2026 do Focus e taxa implícita atual da DBGG. O resultado depende muito da hipótese de juros: compare as três ao lado. Os parâmetros de cada caminho estão na seção de metodologia.</p>
       </div>
-      <div class="calc">
-        <h3>Seu cenário</h3>
-        <div class="campo"><label for="u-selic">Selic de chegada (%) <output id="uo-selic" for="u-selic"></output></label><input type="range" id="u-selic" min="4" max="15" step="0.25" value="9"></div>
-        <div class="campo"><label for="u-selic-ano">Ano em que chega <output id="uo-selic-ano" for="u-selic-ano"></output></label><input type="range" id="u-selic-ano" min="2027" max="2032" step="1" value="2029"></div>
-        <div class="campo"><label for="u-prim">Primário de chegada (% do PIB) <output id="uo-prim" for="u-prim"></output></label><input type="range" id="u-prim" min="-2" max="4" step="0.1" value="1"></div>
-        <div class="campo"><label for="u-prim-ano">Ano em que chega <output id="uo-prim-ano" for="u-prim-ano"></output></label><input type="range" id="u-prim-ano" min="2027" max="2032" step="1" value="2030"></div>
-        <div class="campo"><label for="u-g">Crescimento real (%) <output id="uo-g" for="u-g"></output></label><input type="range" id="u-g" min="0" max="4" step="0.1" value="2"></div>
-        <div class="campo"><label for="u-ipca">IPCA (%) <output id="uo-ipca" for="u-ipca"></output></label><input type="range" id="u-ipca" min="2" max="7" step="0.1" value="3.5"></div>
-        <hr>
-        <h3>Hipótese de juros (todos os cenários)</h3>
-        <div class="seg" id="hip" role="group" aria-label="Hipótese de juros">
-          <button type="button" data-h="focus" aria-pressed="true">Calibrada ao Focus</button>
-          <button type="button" data-h="salto" aria-pressed="false">Juros = Selic</button>
-          <button type="button" data-h="ifi" aria-pressed="false">IFI</button>
+      <div class="grade par">
+        <div class="painel">
+          <div class="painel-cab"><div><h3>Resultado primário por esfera de governo</h3><p class="sub">% do PIB, 12 meses</p></div><button type="button" class="info" data-metodo="g-esferas"></button></div>
+          <div class="grafico baixo" id="g-esferas" role="img" aria-label="Resultado primário por esfera de governo"></div>
+          <p class="fonte">Fonte: BCB/SGS 7869, 7870, 5786 e 5789.</p>
         </div>
-        <div class="campo"><label for="u-rho">Repasse anual da Selic ao custo (ρ) <output id="uo-rho" for="u-rho"></output></label><input type="range" id="u-rho" min="0.2" max="1" step="0.05" value="0.75"></div>
-        <div class="campo"><label for="u-spread">Custo da dívida menos Selic (p.p.) <output id="uo-spread" for="u-spread"></output></label><input type="range" id="u-spread" min="-3" max="2" step="0.01" value="-1.4"></div>
-        <p class="fonte" style="margin: 0" id="hip-nota"></p>
+        <div class="painel">
+          <div class="painel-cab"><div><h3>Decomposição do déficit nominal</h3><p class="sub">Juros nominais e déficit primário, % do PIB, 12 meses</p></div><button type="button" class="info" data-metodo="g-juros-dec"></button></div>
+          <div class="grafico baixo" id="g-juros-dec" role="img" aria-label="Juros nominais e déficit primário"></div>
+          <p class="fonte">Fonte: BCB/SGS 5760 e 5793.</p>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- TABELA -->
-  <section class="bloco" id="tabela">
-    <div class="cab">
-      <span class="eyebrow">Tabela de séries</span>
-      <h2>Todas as séries do painel</h2>
-      <p>Último valor disponível de cada série. Os dados completos estão em <span class="cod">data/fiscal/</span> no repositório e são atualizados por <span class="cod">python src/painel_fiscal_dados.py</span>.</p>
-    </div>
-    <div class="tabela-x">
-      <table>
-        <thead><tr><th>Série</th><th class="n">Último valor</th><th>Unidade</th><th class="n">Referência</th><th>Fonte</th></tr></thead>
-        <tbody id="t-series"></tbody>
-      </table>
-    </div>
-  </section>
+    <!-- DÍVIDA -->
+    <section class="bloco" id="divida">
+      <div class="cab">
+        <span class="kicker">Estoque</span>
+        <h2>Dinâmica da dívida pública</h2>
+        <p>Dívida bruta do governo geral (DBGG) e dívida líquida do setor público (DLSP), em % do PIB, com projeções de fim de ano. As trajetórias projetadas divergem sobretudo pelas hipóteses de juros e de resultado primário.</p>
+      </div>
+      <div class="grade">
+        <div class="painel">
+          <div class="painel-cab"><div><h3>DBGG e DLSP: observado e projeções</h3><p class="sub">% do PIB; projeções em valores de fim de ano</p></div><button type="button" class="info" data-metodo="g-divida"></button></div>
+          <div class="ctrl" id="ctrl-divida" role="group" aria-label="Projeções exibidas">
+            <button type="button" data-k="focus" aria-pressed="true">Focus</button>
+            <button type="button" data-k="s24" aria-pressed="true">Proposta 2+4</button>
+            <button type="button" data-k="ifi" aria-pressed="true">IFI (RAF 117)</button>
+          </div>
+          <div class="grafico alto" id="g-divida" role="img" aria-label="DBGG e DLSP observadas e projetadas até 2036"></div>
+          <p class="fonte">Fonte: BCB/SGS 13762 e 4513; Focus; Salto e Garrote (2026); IFI, RAF 117.</p>
+        </div>
+        <div class="debate">
+          <h3>No debate</h3>
+          <div class="voz"><div class="quem"><i style="background: var(--s3)"></i>Nogueira Batista Jr.</div>
+            <blockquote>“a variável mais relevante é a dívida líquida do setor público, que deduz da dívida bruta os ativos do setor público.”</blockquote></div>
+          <div class="voz"><div class="quem"><i style="background: var(--s2)"></i>Lara Resende</div>
+            <p>Dívida elevada, mas “quase que integralmente em moeda nacional e nas mãos de residentes no país”.</p></div>
+          <div class="voz"><div class="quem"><i style="background: var(--s1)"></i>Salto e Garrote</div>
+            <p>Com a 2+4, a DBGG atingiria 91,5% do PIB, estabilizaria em 2030 e recuaria a 88% em 2035, 14,2 p.p. abaixo do Focus.</p></div>
+          <div class="voz"><div class="quem"><i style="background: var(--ref)"></i>IFI <span>RAF 117</span></div>
+            <blockquote>“cada ponto de juro real a mais acrescenta aproximadamente 9 pontos de PIB à dívida em 2036.”</blockquote></div>
+        </div>
+      </div>
+    </section>
 
-  <section class="bloco" id="metodologia">
-    <div class="cab"><span class="eyebrow">Metodologia</span><h2>Como os números foram montados</h2></div>
-    <div class="metodo">
-      <div>
-        <h3>Convenções</h3>
-        <p>As NFSP do Banco Central vêm com sinal de necessidade (+ = déficit). Aqui o sinal está invertido para a convenção de resultado: superávit positivo, déficit negativo. Os juros aparecem como despesa (negativos) no gráfico de resultados e como custo (positivos) nos indicadores.</p>
-        <h3>Juro real</h3>
-        <p>Ex-ante: Selic do mês (anualizada) dividida pela mediana do IPCA esperado para 12 meses no Focus, média do mês. No mapa de estabilização, o juro real é o da dívida deflacionado pelo deflator do PIB, como na IFI.</p>
-        <h3>Fontes das projeções</h3>
-        <p id="m-focus">Focus: medianas anuais.</p>
-        <p>2+4: Tabela 1 de Salto e Garrote (2026), transcrita em <span class="cod">Debate Ajuste Fiscal e Austeridade/00 Textos-âncora/textos/</span>. IFI: RAF nº 117, Tabelas 19 a 22.</p>
+    <!-- CUSTO -->
+    <section class="bloco" id="custo">
+      <div class="cab">
+        <span class="kicker">Juros</span>
+        <h2>Custo da dívida e juros</h2>
+        <p>Quando o custo médio da dívida (i) supera o crescimento do PIB nominal (γ), a razão dívida/PIB cresce mesmo com primário nulo. O diagnóstico é comum às três propostas; o instrumento de correção, não.</p>
       </div>
-      <div>
-        <h3>Parâmetros dos caminhos simulados</h3>
-        <ul>
-          <li><b>Mercado (Focus):</b> Selic, IPCA, PIB e primário do Focus; após 2030, mantidos os valores de 2030 (o primário segue o Focus até 2035).</li>
-          <li><b>Proposta 2+4:</b> Selic, IPCA, PIB e primário da Tabela 1 dos autores.</li>
-          <li><b>Eu Acuso:</b> Selic média de 10,5% em 2027 (corte ao longo de 12 meses), 7,5% em 2028 e redução do spread de segurança até 5,5% em 2032; primário mantido em −0,5%; IPCA de 4% em 2027 e 3% depois; crescimento de 1,2% em 2027, 1,8% em 2028 e 2% depois. Leitura deste painel: o texto não fixa trajetória de primário nem de crescimento.</li>
-          <li><b>Choque… nos outros:</b> Selic de 11% em 2027, 9% em 2028 e 8% a partir de 2029; primário de 0% em 2027 subindo 0,25 p.p. ao ano até 1%; IPCA de 4,5% em 2027 e 4% depois; mesmo crescimento do cenário anterior. Leitura deste painel: o texto fala em Selic “na faixa de 8%” e primário de 0,5% a 1%.</li>
-        </ul>
-        <p>Em todos os cenários, o deflator do PIB supera o IPCA em 0,6 p.p., como em Salto e Garrote. A simulação não modela os canais que Lara Resende e Salto discutem (câmbio, expectativas, prêmio de risco): mostra só a aritmética.</p>
-        <h3>Hipóteses de juros</h3>
-        <ul>
-          <li><b>Calibrada ao Focus (padrão):</b> ρ = 0,75 e o spread que faz o cenário de mercado reproduzir a DBGG do Focus de 2027 a 2030 (mínimos quadrados, recalculado a cada atualização). Sai negativo: para chegar às projeções do Focus, o custo líquido da dívida bruta precisa ficar abaixo da Selic, porque os ativos do governo também rendem.</li>
-          <li><b>Juros = Selic:</b> ρ = 1 e spread zero, a hipótese de Salto e Garrote (“os juros incidentes sobre a dívida serão iguais à Selic”). Reproduz a Tabela 1 dos autores.</li>
-          <li><b>IFI:</b> ρ = 0,5 e spread de 0,68 p.p., estimados no RAF 117 para a taxa implícita da DBGG de 2008 a 2025.</li>
-        </ul>
+      <div class="grade">
+        <div class="painel">
+          <div class="painel-cab"><div><h3>Taxa implícita da DBGG, Selic e PIB nominal</h3><p class="sub">% acumulado em 12 meses</p></div><button type="button" class="info" data-metodo="g-custo"></button></div>
+          <div class="grafico" id="g-custo" role="img" aria-label="Taxa implícita da DBGG, Selic e variação do PIB nominal"></div>
+          <p class="fonte">Fonte: BCB, tabela de taxas implícitas; BCB/SGS 4189 e 4382.</p>
+        </div>
+        <div class="debate">
+          <h3>No debate</h3>
+          <div class="voz"><div class="quem"><i style="background: var(--s2)"></i>Lara Resende</div>
+            <blockquote>“A redução do juro básico é a solução do desequilíbrio fiscal.”</blockquote>
+            <p>Selic a cerca de 7,5% em 12 meses e, depois, ao crescimento nominal potencial (≈ 5,5%), sob um Conselho Fiscal e Monetário Nacional.</p></div>
+          <div class="voz"><div class="quem"><i style="background: var(--s3)"></i>Nogueira Batista Jr.</div>
+            <blockquote>“Uma taxa de juros substancialmente menor, digamos na faixa de 8% em termos nominais, provocaria uma grande redução do déficit público”</blockquote></div>
+          <div class="voz"><div class="quem"><i style="background: var(--s1)"></i>Salto e Garrote</div>
+            <p>A queda estrutural dos juros depende de um plano fiscal crível: “não basta alterar os parâmetros das regras em vigor”.</p></div>
+        </div>
       </div>
-    </div>
-  </section>
+      <div class="grade par">
+        <div class="painel">
+          <div class="painel-cab"><div><h3>Juro real ex-ante e estimativas de juro neutro</h3><p class="sub">% a.a.</p></div><button type="button" class="info" data-metodo="g-real"></button></div>
+          <div class="grafico" id="g-real" role="img" aria-label="Juro real ex-ante com referências de juro neutro"></div>
+          <p class="fonte">Fonte: BCB/SGS 4189 e Focus; IFI, RAF 117; BCB, RI jun/2023.</p>
+        </div>
+        <div class="painel">
+          <div class="painel-cab"><div><h3>DPMFi por indexador</h3><p class="sub">% do total</p></div><button type="button" class="info" data-metodo="g-index"></button></div>
+          <div class="grafico" id="g-index" role="img" aria-label="Composição da dívida mobiliária federal por indexador"></div>
+          <p class="fonte">Fonte: BCB/SGS 4173–4180.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GOVERNO CENTRAL -->
+    <section class="bloco" id="governo-central">
+      <div class="cab">
+        <span class="kicker">RTN</span>
+        <h2>Receitas e despesas primárias do Governo Central</h2>
+        <p>Resultado do Tesouro Nacional, em % do PIB. O último ponto corresponde ao acumulado em 12 meses até o mês mais recente publicado. A proposta 2+4 leva a despesa a 17,2% e a receita líquida a 19,2% do PIB em 2032.</p>
+      </div>
+      <div class="grade par">
+        <div class="painel">
+          <div class="painel-cab"><div><h3>Receita líquida e despesa total</h3><p class="sub">Governo Central, % do PIB</p></div><button type="button" class="info" data-metodo="g-rtn"></button></div>
+          <div class="grafico" id="g-rtn" role="img" aria-label="Receita líquida e despesa total do Governo Central"></div>
+          <p class="fonte">Fonte: Tesouro Nacional, RTN; Salto e Garrote (2026).</p>
+        </div>
+        <div class="painel">
+          <div class="painel-cab"><div><h3>Composição da despesa primária</h3><p class="sub">Governo Central, % do PIB</p></div><button type="button" class="info" data-metodo="g-desp"></button></div>
+          <div class="grafico" id="g-desp" role="img" aria-label="Composição da despesa primária do Governo Central"></div>
+          <p class="fonte">Fonte: Tesouro Nacional, RTN.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARITMÉTICA -->
+    <section class="bloco" id="aritmetica">
+      <div class="cab">
+        <span class="kicker">Sustentabilidade</span>
+        <h2>Superávit primário de estabilização</h2>
+        <p>Em estado estacionário, o primário que estabiliza a dívida é <span class="num">s* = d · (r − g)/(1 + g)</span>, com d a dívida em % do PIB, r o juro real da dívida e g o crescimento real. É a formulação de Salto e Garrote e da Tabela 22 da IFI.</p>
+      </div>
+      <div class="grade">
+        <div class="painel">
+          <div class="painel-cab"><div><h3>Primário requerido por juro real e crescimento</h3><p class="sub" id="heat-sub">% do PIB</p></div><button type="button" class="info" data-metodo="g-heat"></button></div>
+          <div class="grafico alto" id="g-heat" role="img" aria-label="Mapa do primário que estabiliza a dívida"></div>
+          <p class="fonte">Referência: IFI, RAF 117, Tabela 22.</p>
+        </div>
+        <div class="calc">
+          <div class="seg" id="presets" role="group" aria-label="Leituras do debate"></div>
+          <div class="campo"><label for="c-d">Dívida bruta (% do PIB) <output id="o-d" for="c-d"></output></label><input type="range" id="c-d" min="60" max="110" step="0.1"></div>
+          <div class="campo"><label for="c-r">Juro real da dívida (% a.a.) <output id="o-r" for="c-r"></output></label><input type="range" id="c-r" min="0" max="10" step="0.05"></div>
+          <div class="campo"><label for="c-g">Crescimento real (% a.a.) <output id="o-g" for="c-g"></output></label><input type="range" id="c-g" min="0" max="4" step="0.05"></div>
+          <div class="resultado" aria-live="polite"><div class="rot">Primário que estabiliza a dívida</div><b class="num" id="o-s">–</b><small id="o-s-nota"></small></div>
+        </div>
+      </div>
+      <div class="tabela-x" style="margin-top: 16px">
+        <table>
+          <thead><tr><th>Leitura</th><th class="n">Dívida</th><th class="n">Juro real</th><th class="n">Crescimento</th><th class="n">Primário requerido</th><th>Parâmetros</th></tr></thead>
+          <tbody id="t-presets"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PROPOSTAS -->
+    <section class="bloco" id="propostas">
+      <div class="cab">
+        <span class="kicker">Cenários</span>
+        <h2>Cenários de política fiscal e monetária</h2>
+        <p>As três propostas convergem na necessidade de juros menores e divergem na sequência: ajuste primário prévio (2+4), redução da Selic como instrumento fiscal (Eu Acuso) ou primário moderado combinado com juros menores (Choque… nos outros).</p>
+      </div>
+      <div class="propostas">
+        <div class="prop"><div class="nome"><i style="background: var(--s1)"></i><h3>Proposta 2+4</h3></div><div class="autor">Felipe Salto e Gabriel Garrote · Blog do IBRE, 21/09/2026</div>
+          <dl><dt>Primário</dt><dd>superávit estrutural de 2% do PIB em 2032</dd><dt>Inflação</dt><dd>meta de 4%</dd><dt>Selic</dt><dd>8% em 2030 (juro real de 4%)</dd><dt>Instrumento</dt><dd>2/3 corte de despesa, 1/3 receita; limite do arcabouço de 2,5% para 1,5%</dd></dl></div>
+        <div class="prop"><div class="nome"><i style="background: var(--s2)"></i><h3>Eu Acuso</h3></div><div class="autor">André Lara Resende · Substack, 25/09/2026</div>
+          <dl><dt>Primário</dt><dd>sem meta de superávit</dd><dt>Inflação</dt><dd>meta de 3% mantida</dd><dt>Selic</dt><dd>≈ 7,5% em 12 meses; depois, crescimento nominal potencial (≈ 5,5%)</dd><dt>Instrumento</dt><dd>Conselho Fiscal e Monetário Nacional; atuação cambial com reservas</dd></dl></div>
+        <div class="prop"><div class="nome"><i style="background: var(--s3)"></i><h3>Choque… nos outros</h3></div><div class="autor">Paulo Nogueira Batista Jr. · CartaCapital, 29/10/2026</div>
+          <dl><dt>Primário</dt><dd>0,5% a 1% do PIB, gradual</dd><dt>Inflação</dt><dd>meta de 4%, via CMN</dd><dt>Selic</dt><dd>“na faixa de 8%” nominal</dd><dt>Instrumento</dt><dd>tributação de altas rendas; revisão de incentivos e emendas</dd></dl></div>
+      </div>
+      <div class="sim">
+        <div class="painel">
+          <div class="painel-cab"><div><h3>Trajetória simulada da DBGG até 2035</h3><p class="sub">% do PIB, fim de ano. Mesma regra de juros para todos os cenários</p></div><button type="button" class="info" data-metodo="g-sim"></button></div>
+          <label class="chk"><input type="checkbox" id="c-ref" checked> Exibir trajetórias publicadas (Focus e Tabela 1 da 2+4)</label>
+          <div class="grafico alto" id="g-sim" role="img" aria-label="Trajetória simulada da DBGG por cenário até 2035"></div>
+          <div class="tabela-x" style="margin: 6px 0 10px">
+            <table>
+              <thead><tr><th>Cenário</th><th class="n">Pico</th><th class="n">DBGG 2030</th><th class="n">DBGG 2035</th><th class="n">Juros 2035</th><th class="n">Nominal 2035</th></tr></thead>
+              <tbody id="t-sim"></tbody>
+            </table>
+          </div>
+          <p class="fonte">Simulação do painel, não dos autores. Equação, condições iniciais, hipóteses de juros e parâmetros de cada cenário em Metodologia.</p>
+        </div>
+        <div class="calc">
+          <h3>Cenário próprio</h3>
+          <div class="campo"><label for="u-selic">Selic terminal (%) <output id="uo-selic" for="u-selic"></output></label><input type="range" id="u-selic" min="4" max="15" step="0.25" value="9"></div>
+          <div class="campo"><label for="u-selic-ano">Ano de convergência <output id="uo-selic-ano" for="u-selic-ano"></output></label><input type="range" id="u-selic-ano" min="2027" max="2032" step="1" value="2029"></div>
+          <div class="campo"><label for="u-prim">Primário terminal (% do PIB) <output id="uo-prim" for="u-prim"></output></label><input type="range" id="u-prim" min="-2" max="4" step="0.1" value="1"></div>
+          <div class="campo"><label for="u-prim-ano">Ano de convergência <output id="uo-prim-ano" for="u-prim-ano"></output></label><input type="range" id="u-prim-ano" min="2027" max="2032" step="1" value="2030"></div>
+          <div class="campo"><label for="u-g">Crescimento real (%) <output id="uo-g" for="u-g"></output></label><input type="range" id="u-g" min="0" max="4" step="0.1" value="2"></div>
+          <div class="campo"><label for="u-ipca">IPCA (%) <output id="uo-ipca" for="u-ipca"></output></label><input type="range" id="u-ipca" min="2" max="7" step="0.1" value="3.5"></div>
+          <hr>
+          <h3>Hipótese de juros</h3>
+          <div class="seg" id="hip" role="group" aria-label="Hipótese de juros">
+            <button type="button" data-h="focus" aria-pressed="true">Calibrada ao Focus</button>
+            <button type="button" data-h="salto" aria-pressed="false">Juros = Selic</button>
+            <button type="button" data-h="ifi" aria-pressed="false">IFI</button>
+          </div>
+          <div class="campo"><label for="u-rho">Repasse anual (ρ) <output id="uo-rho" for="u-rho"></output></label><input type="range" id="u-rho" min="0.2" max="1" step="0.05" value="0.75"></div>
+          <div class="campo"><label for="u-spread">Spread sobre a Selic (p.p.) <output id="uo-spread" for="u-spread"></output></label><input type="range" id="u-spread" min="-3" max="2" step="0.01" value="-1.4"></div>
+          <p class="fonte" style="margin: 0" id="hip-nota"></p>
+        </div>
+      </div>
+    </section>
+  </main>
 </div>
 
 <footer>
   <div class="wrap">
-    <span>Explorador Fiscal · Conjuntura 2.0 · dados de <span id="f-gerado">–</span></span>
+    <span>Explorador Fiscal · Conjuntura 2.0 · dados coletados em <span id="f-gerado">–</span></span>
     <span>BCB (SGS, Focus, taxas implícitas) · Tesouro Nacional (RTN) · IBGE (SIDRA) · IFI · textos dos autores</span>
   </div>
 </footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="caixa" role="dialog" aria-modal="true" aria-labelledby="modal-tit">
+    <div class="caixa-cab">
+      <div><div class="kicker" id="modal-k">Metodologia</div><h2 id="modal-tit">–</h2></div>
+      <button type="button" class="fechar" id="modal-fechar" aria-label="Fechar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
+    </div>
+    <div class="caixa-corpo" id="modal-corpo"></div>
+  </div>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
 <script src="dados.js"></script>
@@ -522,10 +507,16 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 8px 24p
   const M = D.mensal, S = M.series, DATAS = M.datas;
   const MES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
   const ELEICOES = [2002, 2006, 2010, 2014, 2018, 2022, 2026];
+  const FONTE = "Montserrat, Segoe UI, Arial, sans-serif";
 
   // ---------- utilidades
-  const fmt = (v, c = 1) => v == null || isNaN(v) ? "–" : Number(v).toLocaleString("pt-BR", { minimumFractionDigits: c, maximumFractionDigits: c });
+  const fmt = (v, c = 1) => {
+    if (v == null || isNaN(v)) return "–";
+    const r = Number(Number(v).toFixed(c)) || 0;  // evita "−0,0"
+    return r.toLocaleString("pt-BR", { minimumFractionDigits: c, maximumFractionDigits: c });
+  };
   const mesAno = ym => { const [a, m] = ym.split("-"); return `${MES[+m - 1]}/${a}`; };
+  const dataBR = iso => iso.split("-").reverse().join("/");
   const tok = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const serie = (k, ini = "2002-01") => DATAS.map((d, i) => [d + "-01", S[k][i]]).filter(p => p[1] != null && p[0] >= ini + "-01");
   function ultimo(k) { const s = S[k]; for (let i = s.length - 1; i >= 0; i--) if (s[i] != null) return { i, d: DATAS[i], v: s[i] }; return null; }
@@ -534,27 +525,20 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 8px 24p
   // ---------- gráficos
   const graficos = [];
   function registra(id, opcao) { graficos.push({ el: document.getElementById(id), opcao }); }
-  function desenha() {
-    graficos.forEach(g => {
-      const c = echarts.getInstanceByDom(g.el) || echarts.init(g.el, null, { renderer: "svg" });
-      c.setOption(g.opcao(), true);
-    });
-  }
-  function redesenha(id) {
-    const g = graficos.find(x => x.el.id === id);
-    if (g) (echarts.getInstanceByDom(g.el) || echarts.init(g.el, null, { renderer: "svg" })).setOption(g.opcao(), true);
-  }
+  const inst = el => echarts.getInstanceByDom(el) || echarts.init(el, null, { renderer: "svg" });
+  function desenha() { graficos.forEach(g => inst(g.el).setOption(g.opcao(), true)); }
+  function redesenha(id) { const g = graficos.find(x => x.el.id === id); if (g) inst(g.el).setOption(g.opcao(), true); }
 
   function base(extra = {}) {
     const ink2 = tok("--ink-2"), muted = tok("--muted"), grid = tok("--grid");
     return {
       animation: false,
-      textStyle: { fontFamily: "Merriweather Sans, Segoe UI, Arial, sans-serif", color: ink2 },
+      textStyle: { fontFamily: FONTE, color: ink2 },
       grid: { left: 8, right: 16, top: 42, bottom: 8, containLabel: true },
-      legend: { top: 0, left: 0, icon: "roundRect", itemWidth: 14, itemHeight: 3, itemGap: 14, textStyle: { color: ink2, fontSize: 12 } },
+      legend: { top: 0, left: 0, icon: "roundRect", itemWidth: 14, itemHeight: 3, itemGap: 18, textStyle: { color: ink2, fontSize: 11.5, fontFamily: FONTE } },
       tooltip: {
         trigger: "axis", confine: true, backgroundColor: tok("--surface"), borderColor: tok("--line"),
-        textStyle: { color: tok("--ink"), fontSize: 12 }, axisPointer: { type: "line", lineStyle: { color: muted, width: 1 } },
+        textStyle: { color: tok("--ink"), fontSize: 12, fontFamily: FONTE }, axisPointer: { type: "line", lineStyle: { color: muted, width: 1 } },
       },
       xAxis: { type: "time", axisLine: { lineStyle: { color: tok("--line") } }, axisTick: { show: false },
                axisLabel: { color: muted, fontSize: 11, hideOverlap: true, formatter: v => String(new Date(v).getUTCFullYear()) }, splitLine: { show: false } },
@@ -573,23 +557,21 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 8px 24p
     };
   }
   const linha = (nome, dados, cor, extra = {}) => ({ name: nome, type: "line", data: dados, showSymbol: false, symbolSize: 8, lineStyle: { width: 2, color: cor }, itemStyle: { color: cor }, emphasis: { disabled: true }, ...extra });
-  function marcaEleicoes() {
-    return { silent: true, symbol: "none", lineStyle: { color: tok("--ref"), type: [3, 4], width: 1 },
-             label: { show: true, position: "end", color: tok("--muted"), fontSize: 10, formatter: p => "’" + String(new Date(p.value).getUTCFullYear()).slice(2) },
-             data: ELEICOES.map(a => ({ xAxis: `${a}-10-01` })) };
-  }
+  const marcaEleicoes = () => ({ silent: true, symbol: "none", lineStyle: { color: tok("--ref"), type: [3, 4], width: 1 },
+    label: { show: true, position: "end", color: tok("--muted"), fontSize: 10, formatter: p => "’" + String(new Date(p.value).getUTCFullYear()).slice(2) },
+    data: ELEICOES.map(a => ({ xAxis: `${a}-10-01` })) });
   const zero = () => ({ silent: true, symbol: "none", label: { show: false }, lineStyle: { color: tok("--muted"), width: 1, type: "solid" }, data: [{ yAxis: 0 }] });
 
   // ---------- abertura e panorama
-  const uDb = ultimo("dbgg"), uI = ultimo("tx_impl_dbgg"), uG = ultimo("pib_nominal_var"), uS = ultimo("primario_spc");
+  const uDb = ultimo("dbgg"), uI = ultimo("tx_impl_dbgg"), uG = ultimo("pib_nominal_var"), uS = ultimo("primario_spc"), uGr = ultimo("pib_real_var");
   document.getElementById("h-i").textContent = fmt(uI.v) + "%";
   document.getElementById("h-g").textContent = fmt(uG.v) + "%";
   document.getElementById("h-s").textContent = fmt(uS.v);
   const sEst = uDb.v * (uI.v - uG.v) / (100 + uG.v);
   document.getElementById("h-nota").textContent =
-    `Com a dívida bruta em ${fmt(uDb.v)}% do PIB (${mesAno(uDb.d)}), manter i e γ nesses níveis exigiria um primário de ${fmt(sEst)}% do PIB só para estabilizar a dívida.`;
-  document.getElementById("f-gerado").textContent = D.gerado_em.split("-").reverse().join("/");
-  document.getElementById("m-focus").textContent = `Focus: medianas anuais de ${D.focus.data.split("-").reverse().join("/")}.`;
+    `Com DBGG de ${fmt(uDb.v)}% do PIB (${mesAno(uDb.d)}) e i e γ nos níveis atuais, a estabilização exigiria primário de ${fmt(sEst)}% do PIB.`;
+  document.getElementById("f-gerado").textContent = dataBR(D.gerado_em);
+  document.getElementById("topo-ref").textContent = `Dados até ${mesAno(uDb.d)} · Focus de ${dataBR(D.focus.data)}`;
 
   const KPIS = [
     ["dbgg", "Dívida bruta do governo geral", "% PIB"],
@@ -597,9 +579,9 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 8px 24p
     ["primario_spc", "Resultado primário, 12 meses", "% PIB"],
     ["juros_spc", "Juros nominais, 12 meses", "% PIB"],
     ["nominal_spc", "Resultado nominal, 12 meses", "% PIB"],
-    ["tx_impl_dbgg", "Custo implícito da dívida bruta", "% a.a."],
+    ["tx_impl_dbgg", "Taxa implícita da DBGG, 12 meses", "% a.a."],
     ["juro_real_exante", "Juro real ex-ante", "% a.a."],
-    ["dpmfi_selic", "Dívida mobiliária atrelada à Selic", "%"],
+    ["dpmfi_selic", "DPMFi indexada à Selic", "% do total"],
   ];
   document.getElementById("kpis").innerHTML = KPIS.map(([k, rot, u]) => {
     const x = ultimo(k), a = haDoze(k), dv = a == null ? null : x.v - a;
@@ -607,14 +589,13 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 8px 24p
     return `<div class="kpi"><div class="rot">${rot}</div><div class="val">${fmt(x.v)}<small>${u}</small></div><div class="meta">${mesAno(x.d)} ${chip}</div></div>`;
   }).join("");
 
-  // ---------- primário e juros
+  // ---------- NFSP
   registra("g-nfsp", () => {
     const o = base();
-    const juros = serie("juros_spc").map(([d, v]) => [d, -v]);
     o.tooltip.formatter = dica("% do PIB");
     o.series = [
       linha("Resultado primário", serie("primario_spc"), tok("--s1"), { markLine: zero() }),
-      linha("Juros nominais (−)", juros, tok("--s2")),
+      linha("Juros nominais (−)", serie("juros_spc").map(([d, v]) => [d, -v]), tok("--s2")),
       linha("Resultado nominal", serie("nominal_spc"), tok("--s3"), { markLine: marcaEleicoes(), endLabel: { show: true, color: tok("--ink-2"), fontSize: 11, formatter: p => fmt(p.value[1]) } }),
     ];
     o.grid.right = 40;
@@ -629,16 +610,15 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 8px 24p
       linha("Estados e municípios", serie("primario_regionais"), tok("--s3")),
       linha("Estatais", serie("primario_estatais"), tok("--s4")),
     ];
+    o.grid.top = 66;
     return o;
   });
   registra("g-juros-dec", () => {
     const o = base();
     o.tooltip.formatter = dica("% do PIB");
-    const def = serie("primario_spc").map(([d, v]) => [d, -v]);
-    o.legend.data = ["Juros nominais", "Déficit primário (+) / superávit (−)"];
     o.series = [
-      linha("Juros nominais", serie("juros_spc"), tok("--s2"), { areaStyle: { color: tok("--s2"), opacity: .16 } }),
-      linha("Déficit primário (+) / superávit (−)", def, tok("--s1"), { markLine: zero() }),
+      linha("Juros nominais", serie("juros_spc"), tok("--s2"), { areaStyle: { color: tok("--s2"), opacity: .14 } }),
+      linha("Déficit primário (+) / superávit (−)", serie("primario_spc").map(([d, v]) => [d, -v]), tok("--s1"), { markLine: zero() }),
     ];
     return o;
   });
@@ -648,8 +628,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 8px 24p
   const S24 = { anos: [2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035],
     despesa: [18.5, 18.0, 17.8, 17.6, 17.4, 17.2, 17.2, 17.2, 17.2], receita: [18.5, 18.6, 18.7, 18.8, 19.0, 19.2, 19.2, 19.2, 19.2],
     primario: [-0.1, 0.6, 0.9, 1.2, 1.6, 2.0, 2.0, 2.0, 2.0], ipca: [4.3, 4, 4, 4, 4, 4, 4, 4, 4], selic: [12, 10, 9, 8, 8, 8, 8, 8, 8],
-    pib_nom: [6.4, 6.1, 6.6, 6.6, 6.6, 6.6, 6.6, 6.6, 6.6], pib_real: [1.5, 1.5, 2, 2, 2, 2, 2, 2, 2],
-    dbgg: [87.7, 90.4, 91.5, 91.5, 91.1, 90.4, 89.6, 88.8, 88.0], nominal: [-7.9, -6.3, -5.5, -4.6, -4.2, -3.7, -3.6, -3.6, -3.5] };
+    pib_real: [1.5, 1.5, 2, 2, 2, 2, 2, 2, 2], dbgg: [87.7, 90.4, 91.5, 91.5, 91.1, 90.4, 89.6, 88.8, 88.0] };
   const IFI = { base: [[2030, 95.7], [2036, 115.0]], neutro: [[2030, 97.8], [2036, 124.4]] };
   const fimAno = k => Object.entries(D.focus.series[k] || {}).map(([a, v]) => [`${a}-12-01`, v]);
   registra("g-divida", () => {
@@ -658,15 +637,10 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 8px 24p
       const d = new Date(ps[0].value[0]), anual = d.getUTCMonth() === 11 && d.getUTCFullYear() >= 2026;
       return dica("% do PIB", 1, !anual)(ps);
     };
-    const series = [
-      linha("DBGG", serie("dbgg", "2006-12"), tok("--s1")),
-      linha("DLSP", serie("dlsp", "2006-12"), tok("--s3")),
-    ];
-    if (PROJ.focus) {
-      series.push(linha("DBGG – Focus", fimAno("dbgg"), tok("--s1"), { showSymbol: true, symbol: "circle", symbolSize: 5, lineStyle: { width: 2, type: [5, 4], color: tok("--s1") } }));
-      series.push(linha("DLSP – Focus", fimAno("dlsp"), tok("--s3"), { showSymbol: true, symbol: "circle", symbolSize: 5, lineStyle: { width: 2, type: [5, 4], color: tok("--s3") } }));
-    }
-    if (PROJ.s24) series.push(linha("DBGG – proposta 2+4", S24.anos.map((a, i) => [`${a}-12-01`, S24.dbgg[i]]), tok("--s2"), { showSymbol: true, symbolSize: 5, lineStyle: { width: 2, color: tok("--s2") } }));
+    const tracejada = (nome, dados, cor) => linha(nome, dados, cor, { showSymbol: true, symbol: "circle", symbolSize: 5, lineStyle: { width: 2, type: [5, 4], color: cor } });
+    const series = [linha("DBGG", serie("dbgg", "2006-12"), tok("--s1")), linha("DLSP", serie("dlsp", "2006-12"), tok("--s3"))];
+    if (PROJ.focus) series.push(tracejada("DBGG – Focus", fimAno("dbgg"), tok("--s1")), tracejada("DLSP – Focus", fimAno("dlsp"), tok("--s3")));
+    if (PROJ.s24) series.push(linha("DBGG – proposta 2+4", S24.anos.map((a, i) => [`${a}-12-01`, S24.dbgg[i]]), tok("--s2"), { showSymbol: true, symbolSize: 5 }));
     if (PROJ.ifi) {
       series.push({ name: "IFI – cenário base", type: "scatter", symbol: "diamond", symbolSize: 11, itemStyle: { color: tok("--ref") }, data: IFI.base.map(([a, v]) => [`${a}-12-01`, v]) });
       series.push({ name: "IFI – juro neutro 6,1%", type: "scatter", symbol: "triangle", symbolSize: 11, itemStyle: { color: tok("--s5") }, data: IFI.neutro.map(([a, v]) => [`${a}-12-01`, v]) });
@@ -686,7 +660,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 8px 24p
     const o = base();
     o.tooltip.formatter = dica("%");
     o.series = [
-      linha("Custo implícito da DBGG", serie("tx_impl_dbgg", "2008-01"), tok("--s1")),
+      linha("Taxa implícita da DBGG", serie("tx_impl_dbgg", "2008-01"), tok("--s1")),
       linha("Selic, 12 meses", serie("selic_12m", "2008-01"), tok("--s4")),
       linha("PIB nominal, 12 meses", serie("pib_nominal_var", "2008-01"), tok("--s3"), { markLine: zero() }),
     ];
@@ -698,7 +672,8 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 8px 24p
     const ref = (y, txt, cor, pos) => ({ yAxis: y, lineStyle: { color: cor, type: [4, 4], width: 1.5 }, label: { formatter: txt, position: pos, color: tok("--ink-2"), fontSize: 11 } });
     o.series = [linha("Juro real ex-ante", serie("juro_real_exante"), tok("--s1"), {
       markLine: { silent: true, symbol: "none", data: [
-        ref(6.1, "Neutro IFI 3T26: 6,1", tok("--s5"), "insideStartTop"), ref(4.8, "Neutro BCB jun/23: 4,8", tok("--s4"), "insideStartTop"), ref(4.0, "Alvo 2+4: 4,0", tok("--s2"), "insideStartBottom"), { yAxis: 0, lineStyle: { color: tok("--muted"), type: "solid", width: 1 }, label: { show: false } }] } })];
+        ref(6.1, "Neutro IFI 3T26: 6,1", tok("--s5"), "insideStartTop"), ref(4.8, "Neutro BCB jun/23: 4,8", tok("--s4"), "insideStartTop"), ref(4.0, "Alvo 2+4: 4,0", tok("--s2"), "insideStartBottom"),
+        { yAxis: 0, lineStyle: { color: tok("--muted"), type: "solid", width: 1 }, label: { show: false } }] } })];
     o.legend.show = false;
     o.grid.top = 16;
     return o;
@@ -706,35 +681,38 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 8px 24p
   registra("g-index", () => {
     const o = base();
     o.tooltip.formatter = dica("%");
-    const soma = (ks) => DATAS.map((d, i) => [d + "-01", ks.reduce((a, k) => a + (S[k][i] || 0), 0)]).filter(p => S.dpmfi_selic[DATAS.indexOf(p[0].slice(0, 7))] != null);
-    const area = (nome, dados, cor) => linha(nome, dados, cor, { stack: "ind", areaStyle: { color: cor, opacity: .85 }, lineStyle: { width: 0 }, symbol: "none" });
+    const outros = DATAS.map((d, i) => [d + "-01", ["dpmfi_igpm", "dpmfi_igpdi", "dpmfi_tr", "dpmfi_tjlp", "dpmfi_outros"].reduce((a, k) => a + (S[k][i] || 0), 0), S.dpmfi_selic[i]])
+      .filter(p => p[2] != null).map(p => [p[0], p[1]]);
+    const area = (nome, dados, cor) => linha(nome, dados, cor, { stack: "ind", areaStyle: { color: cor, opacity: .85 }, lineStyle: { width: 0 } });
     o.series = [
       area("Selic (LFT)", serie("dpmfi_selic"), tok("--s1")),
       area("Prefixado", serie("dpmfi_pre"), tok("--s2")),
       area("IPCA", serie("dpmfi_ipca"), tok("--s3")),
       area("Câmbio", serie("dpmfi_cambio"), tok("--s4")),
-      area("IGPs, TR e outros", soma(["dpmfi_igpm", "dpmfi_igpdi", "dpmfi_tr", "dpmfi_tjlp", "dpmfi_outros"]), tok("--ref")),
+      area("IGPs, TR e outros", outros, tok("--ref")),
     ];
     o.yAxis.max = 100;
+    o.grid.top = 66;
     return o;
   });
 
   // ---------- governo central
   const R = D.rtn;
-  const anual = (k) => R.anos.map((a, i) => [`${a}-07-01`, R.series[k][i]]).concat([[R.acum12.ate + "-01", R.acum12.valores[k]]]);
+  const anual = k => R.anos.map((a, i) => [`${a}-07-01`, R.series[k][i]]).concat([[R.acum12.ate + "-01", R.acum12.valores[k]]]);
+  function dicaRtn(ps) {
+    const d = new Date(ps[0].value[0]), y = d.getUTCFullYear();
+    const tit = y === +R.acum12.ate.slice(0, 4) && d.getUTCMonth() !== 6 ? `12 meses até ${mesAno(R.acum12.ate)}` : y;
+    return `<div style="font-weight:700;margin-bottom:4px">${tit}</div>` + ps.filter(p => p.value[1] != null).map(p =>
+      `<div style="display:flex;justify-content:space-between;gap:16px"><span>${p.marker}${p.seriesName}</span><b>${fmt(p.value[1])}%</b></div>`).join("");
+  }
   registra("g-rtn", () => {
     const o = base();
-    o.tooltip.formatter = ps => {
-      const d = new Date(ps[0].value[0]), y = d.getUTCFullYear();
-      const tit = y === +R.acum12.ate.slice(0, 4) && d.getUTCMonth() !== 6 ? `12 meses até ${mesAno(R.acum12.ate)}` : y;
-      return `<div style="font-weight:700;margin-bottom:4px">${tit}</div>` + ps.filter(p => p.value[1] != null).map(p =>
-        `<div style="display:flex;justify-content:space-between;gap:16px"><span>${p.marker}${p.seriesName}</span><b>${fmt(p.value[1])}%</b></div>`).join("");
-    };
-    const prop = (k, cor) => linha(k === "receita" ? "Receita – proposta 2+4" : "Despesa – proposta 2+4", S24.anos.map((a, i) => [`${a}-07-01`, S24[k][i]]), cor, { lineStyle: { width: 2, type: [5, 4], color: cor }, showSymbol: true, symbolSize: 4 });
+    o.tooltip.formatter = dicaRtn;
+    const prop = (k, nome, cor) => linha(nome, S24.anos.map((a, i) => [`${a}-07-01`, S24[k][i]]), cor, { lineStyle: { width: 2, type: [5, 4], color: cor }, showSymbol: true, symbolSize: 4 });
     o.series = [
-      linha("Receita líquida", anual("receita_liquida"), tok("--s1"), { showSymbol: false }),
+      linha("Receita líquida", anual("receita_liquida"), tok("--s1")),
       linha("Despesa total", anual("despesa_total"), tok("--s2")),
-      prop("receita", tok("--s1")), prop("despesa", tok("--s2")),
+      prop("receita", "Receita – proposta 2+4", tok("--s1")), prop("despesa", "Despesa – proposta 2+4", tok("--s2")),
     ];
     o.yAxis.min = 12;
     o.grid.top = 66;
@@ -742,7 +720,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 8px 24p
   });
   registra("g-desp", () => {
     const o = base();
-    o.tooltip.formatter = dica("% do PIB", 1, false);
+    o.tooltip.formatter = dicaRtn;
     const area = (nome, k, cor) => linha(nome, anual(k), cor, { stack: "d", areaStyle: { color: cor, opacity: .85 }, lineStyle: { width: 0 } });
     o.series = [
       area("Previdência (RGPS)", "previdencia", tok("--s1")),
@@ -750,19 +728,20 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 8px 24p
       area("Outras obrigatórias", "outras_obrigatorias", tok("--s3")),
       area("Executivo sob programação", "executivo_programacao", tok("--s4")),
     ];
+    o.grid.top = 66;
     return o;
   });
 
   // ---------- aritmética
   const sEstab = (d, r, g) => d * (r - g) / (100 + g);
-  const rHoje = ((1 + uI.v / 100) / (1 + uG.v / 100) * (1 + (ultimo("pib_real_var").v) / 100) - 1) * 100;
+  const rHoje = ((1 + uI.v / 100) / (1 + uG.v / 100) * (1 + uGr.v / 100) - 1) * 100;
   const PRESETS = [
-    { nome: "Hoje", d: uDb.v, r: rHoje, g: ultimo("pib_real_var").v, origem: `Custo implícito da DBGG (${fmt(uI.v)}%), PIB nominal (${fmt(uG.v)}%) e real (${fmt(ultimo("pib_real_var").v)}%) dos últimos 12 meses. O juro real é o que reproduz i e γ.` },
-    { nome: "IFI, cenário base", d: 78.6, r: 5.0, g: 2.3, origem: "RAF 117: juro real de longo prazo de 5% e crescimento de 2,3% ao ano, dívida de dez/2025." },
-    { nome: "IFI, juro neutro mediano", d: 78.6, r: 6.1, g: 2.3, origem: "RAF 117: mediana de 25 medidas de juro neutro no 3º tri/2026." },
-    { nome: "Salto e Garrote", d: 90, r: ((1.048 * 1.04) / 1.046 - 1) * 100, g: 2.0, origem: "Neutro de 4,8% (BCB, jun/2023) sobre o IPCA, deflator 0,6 p.p. acima do IPCA, crescimento de 2% e dívida perto de 90%." },
-    { nome: "Lara Resende", d: uDb.v, r: 2.5, g: 2.5, origem: "Selic igual ao crescimento nominal potencial (≈ 5,5%): o juro real se iguala ao crescimento real." },
-    { nome: "Nogueira Batista Jr.", d: uDb.v, r: (1.08 / 1.046 - 1) * 100, g: 2.0, origem: "Selic de 8% com meta de 4% (deflator a 4,6%) e crescimento de 2%." },
+    { nome: "Situação atual", d: uDb.v, r: rHoje, g: uGr.v, origem: `Taxa implícita da DBGG (${fmt(uI.v)}%), PIB nominal (${fmt(uG.v)}%) e real (${fmt(uGr.v)}%) em 12 meses; r reproduz a razão (1 + i)/(1 + γ).` },
+    { nome: "IFI, cenário base", d: 78.6, r: 5.0, g: 2.3, origem: "RAF 117: juro real de longo prazo de 5%, crescimento de 2,3% e DBGG de dez/2025." },
+    { nome: "IFI, juro neutro", d: 78.6, r: 6.1, g: 2.3, origem: "RAF 117: mediana de 25 medidas de juro neutro, 3º tri/2026." },
+    { nome: "Salto e Garrote", d: 90, r: ((1.048 * 1.04) / 1.046 - 1) * 100, g: 2.0, origem: "Neutro de 4,8% (BCB, jun/2023) sobre o IPCA, deflator 0,6 p.p. acima do IPCA, crescimento de 2% e dívida próxima de 90%." },
+    { nome: "Lara Resende", d: uDb.v, r: 2.5, g: 2.5, origem: "Selic igual ao crescimento nominal potencial (≈ 5,5%): juro real igual ao crescimento real." },
+    { nome: "Nogueira Batista Jr.", d: uDb.v, r: (1.08 / 1.046 - 1) * 100, g: 2.0, origem: "Selic de 8% com meta de 4% (deflator de 4,6%) e crescimento de 2%." },
   ];
   const cD = document.getElementById("c-d"), cR = document.getElementById("c-r"), cG = document.getElementById("c-g");
   function calc() {
@@ -771,7 +750,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 8px 24p
     document.getElementById("o-r").textContent = fmt(r, 2) + "%";
     document.getElementById("o-g").textContent = fmt(g, 2) + "%";
     document.getElementById("o-s").textContent = fmt(s) + "% do PIB";
-    document.getElementById("o-s-nota").textContent = `Hoje o primário é de ${fmt(uS.v)}% do PIB: ${s > uS.v ? "faltam" : "sobram"} ${fmt(Math.abs(s - uS.v))} pontos.`;
+    document.getElementById("o-s-nota").textContent = `Primário corrente: ${fmt(uS.v)}% do PIB. Hiato: ${fmt(s - uS.v)} p.p.`;
     document.getElementById("heat-sub").textContent = `% do PIB, com dívida de ${fmt(d)}% do PIB`;
     redesenha("g-heat");
   }
@@ -781,10 +760,11 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 8px 24p
     calc();
   }
   const seg = document.getElementById("presets");
-  PRESETS.forEach((p, i) => {
+  let primeiro = null;
+  PRESETS.forEach(p => {
     const b = document.createElement("button"); b.type = "button"; b.textContent = p.nome; b.setAttribute("aria-pressed", "false");
     b.addEventListener("click", () => aplica(p, b)); seg.appendChild(b);
-    if (i === 0) setTimeout(() => aplica(p, b));
+    if (!primeiro) primeiro = [p, b];
   });
   [cD, cR, cG].forEach(x => x.addEventListener("input", () => { document.querySelectorAll("#presets button").forEach(b => b.setAttribute("aria-pressed", "false")); calc(); }));
   document.getElementById("t-presets").innerHTML = PRESETS.map(p =>
@@ -800,12 +780,12 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 8px 24p
     const dados = brutos.map(v => ({ value: v, label: { color: v[2] > meio ? tok("--surface") : tok("--ink") } }));
     return {
       animation: false,
-      textStyle: { fontFamily: "Merriweather Sans, Segoe UI, Arial, sans-serif", color: tok("--ink-2") },
+      textStyle: { fontFamily: FONTE, color: tok("--ink-2") },
       grid: { left: 8, right: 8, top: 30, bottom: 8, containLabel: true },
-      tooltip: { confine: true, backgroundColor: tok("--surface"), borderColor: tok("--line"), textStyle: { color: tok("--ink"), fontSize: 12 },
+      tooltip: { confine: true, backgroundColor: tok("--surface"), borderColor: tok("--line"), textStyle: { color: tok("--ink"), fontSize: 12, fontFamily: FONTE },
         formatter: p => `Juro real ${fmt(RS[p.value[1]])}% · crescimento ${fmt(GS[p.value[0]])}%<br><b>Primário: ${fmt(p.value[2])}% do PIB</b>` },
       xAxis: { type: "category", data: GS.map(g => fmt(g)), name: "crescimento real (%)", nameLocation: "middle", nameGap: 26, nameTextStyle: { color: tok("--muted"), fontSize: 11 },
-               axisLabel: { color: tok("--muted"), fontSize: 11 }, axisTick: { show: false }, axisLine: { show: false }, splitArea: { show: false } },
+               axisLabel: { color: tok("--muted"), fontSize: 11 }, axisTick: { show: false }, axisLine: { show: false } },
       yAxis: { type: "category", data: RS.map(r => fmt(r)), name: "juro real (%)", nameTextStyle: { color: tok("--muted"), fontSize: 11 },
                axisLabel: { color: tok("--muted"), fontSize: 11 }, axisTick: { show: false }, axisLine: { show: false } },
       visualMap: { show: false, min: Math.min(...vals), max: Math.max(...vals), inRange: { color: [tok("--heat-lo"), tok("--heat-hi")] } },
@@ -828,10 +808,8 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 8px 24p
     { nome: "Choque… nos outros", cor: "--s3", selic: [11, 9, 8, 8, 8, 8, 8, 8, 8], ipca: [4.5, 4, 4, 4, 4, 4, 4, 4, 4], g: CRESC, prim: [0, 0.25, 0.5, 0.75, 1, 1, 1, 1, 1] },
   ];
   const U = id => +document.getElementById(id).value;
-  function glide(v0, v1, ano) { return ANOS.map(a => a >= ano ? v1 : v0 + (v1 - v0) * (a - 2026) / (ano - 2026)); }
-  function seu() {
-    return { nome: "Seu cenário", cor: "--s5", selic: glide(SELIC0, U("u-selic"), U("u-selic-ano")), ipca: ANOS.map(() => U("u-ipca")), g: ANOS.map(() => U("u-g")), prim: glide(PRIM0, U("u-prim"), U("u-prim-ano")) };
-  }
+  const glide = (v0, v1, ano) => ANOS.map(a => a >= ano ? v1 : v0 + (v1 - v0) * (a - 2026) / (ano - 2026));
+  const seu = () => ({ nome: "Cenário próprio", cor: "--s5", selic: glide(SELIC0, U("u-selic"), U("u-selic-ano")), ipca: ANOS.map(() => U("u-ipca")), g: ANOS.map(() => U("u-g")), prim: glide(PRIM0, U("u-prim"), U("u-prim-ano")) });
   function simula(c) {
     const rho = U("u-rho"), sp = U("u-spread");
     let d = D0, i = I0;
@@ -855,20 +833,18 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 8px 24p
     o.xAxis = { type: "category", data: ["2026", ...ANOS.map(String)], boundaryGap: false, axisLine: { lineStyle: { color: tok("--line") } }, axisTick: { show: false }, axisLabel: { color: tok("--muted"), fontSize: 11 } };
     o.tooltip.formatter = ps => `<div style="font-weight:700;margin-bottom:4px">${ps[0].axisValue}</div>` + ps.filter(p => p.value != null).map(p =>
       `<div style="display:flex;justify-content:space-between;gap:16px"><span>${p.marker}${p.seriesName}</span><b style="font-variant-numeric:tabular-nums">${fmt(p.value)}%</b></div>`).join("");
-    const todos = [...CENARIOS, seu()];
-    const series = todos.map(c => {
-      const r = simula(c);
-      return { name: c.nome, type: "line", data: r.dbgg.map(x => x[1]), showSymbol: false, emphasis: { disabled: true }, lineStyle: { width: c.nome === "Seu cenário" ? 3 : 2, color: tok(c.cor) }, itemStyle: { color: tok(c.cor) },
-               endLabel: { show: true, formatter: p => fmt(p.value), color: tok("--ink-2"), fontSize: 11 } };
-    });
+    const series = [...CENARIOS, seu()].map(c => ({
+      name: c.nome, type: "line", data: simula(c).dbgg.map(x => x[1]), showSymbol: false, emphasis: { disabled: true },
+      lineStyle: { width: c.nome === "Cenário próprio" ? 2.5 : 2, color: tok(c.cor) }, itemStyle: { color: tok(c.cor) },
+      endLabel: { show: true, formatter: p => fmt(p.value), color: tok("--ink-2"), fontSize: 11 } }));
     if (document.getElementById("c-ref").checked) {
       series.push({ name: "Focus – publicado", type: "line", data: ["2026", ...ANOS.map(String)].map(a => F.dbgg[a] ?? null), showSymbol: true, symbol: "circle", symbolSize: 5, lineStyle: { width: 1.5, type: [2, 3], color: tok("--ref") }, itemStyle: { color: tok("--ref") } });
-      series.push({ name: "2+4 – tabela dos autores", type: "line", data: [null, ...S24.dbgg], showSymbol: true, symbol: "circle", symbolSize: 5, lineStyle: { width: 1.5, type: [2, 3], color: tok("--s1") }, itemStyle: { color: tok("--s1") } });
+      series.push({ name: "2+4 – Tabela 1", type: "line", data: [null, ...S24.dbgg], showSymbol: true, symbol: "circle", symbolSize: 5, lineStyle: { width: 1.5, type: [2, 3], color: tok("--s1") }, itemStyle: { color: tok("--s1") } });
     }
     o.series = series;
     o.grid.right = 44;
-    o.yAxis.min = v => Math.floor((v.min - 4) / 5) * 5;
     o.grid.top = 66;
+    o.yAxis.min = v => Math.floor((v.min - 4) / 5) * 5;
     return o;
   });
   function tabelaSim() {
@@ -890,9 +866,9 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 8px 24p
   }
   const HIP = { focus: { rho: 0.75, sp: +melhor.sp.toFixed(2) }, salto: { rho: 1, sp: 0 }, ifi: { rho: 0.5, sp: 0.68 } };
   const NOTA_HIP = {
-    focus: `ρ = 0,75 e spread de ${fmt(HIP.focus.sp, 2)} p.p.: os valores que fazem o cenário de mercado reproduzir a DBGG do Focus até 2030.`,
-    salto: "ρ = 1 e spread zero: a dívida paga exatamente a Selic do ano, como na Tabela 1 de Salto e Garrote.",
-    ifi: "ρ = 0,5 e spread de 0,68 p.p., estimados pela IFI (RAF 117) para a taxa implícita da DBGG de 2008 a 2025.",
+    focus: `ρ = 0,75; spread de ${fmt(HIP.focus.sp, 2)} p.p., que reproduz a DBGG do Focus até 2030.`,
+    salto: "ρ = 1; spread nulo: a dívida rende a Selic do ano (Tabela 1 de Salto e Garrote).",
+    ifi: "ρ = 0,5; spread de 0,68 p.p. (IFI, RAF 117, taxa implícita da DBGG 2008–2025).",
   };
   function hipotese(h) {
     uRho.value = HIP[h].rho; uSp.value = HIP[h].sp;
@@ -904,24 +880,192 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 8px 24p
   lerSeu.forEach(id => document.getElementById(id).addEventListener("input", () => {
     if (id === "u-rho" || id === "u-spread") {
       document.querySelectorAll("#hip button").forEach(b => b.setAttribute("aria-pressed", "false"));
-      document.getElementById("hip-nota").textContent = "Hipótese própria: ρ e spread ajustados à mão.";
+      document.getElementById("hip-nota").textContent = "Hipótese própria: ρ e spread definidos manualmente.";
     }
     rotulos(); redesenha("g-sim"); tabelaSim();
   }));
   document.getElementById("c-ref").addEventListener("change", () => redesenha("g-sim"));
 
-  // ---------- tabela de séries
+  // ---------- notas técnicas
+  const eq = t => `<div class="eq">${t}</div>`;
+  const notas = itens => `<dl class="notas">${itens.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`;
+  const lista = xs => `<ul>${xs.map(x => `<li>${x}</li>`).join("")}</ul>`;
+  const trilha = (arr, idx) => idx.map(t => fmt(arr[t], 1)).join(" · ");
+  const METODO = {
+    "g-nfsp": { k: "NFSP", t: "Resultado primário, juros nominais e resultado nominal", c: () => notas([
+      ["Indicador", "Necessidades de financiamento do setor público consolidado (governo central, governos regionais e estatais, exceto Petrobras e Eletrobras), acumuladas em 12 meses, em % do PIB."],
+      ["Fonte", "BCB/SGS 5793 (primário), 5760 (juros nominais) e 5727 (nominal), conceito sem desvalorização cambial."],
+      ["Tratamento", "Sinal invertido em relação às NFSP: superávit positivo, déficit negativo. Os juros são plotados com sinal negativo, como despesa." + eq("resultado nominal = resultado primário − juros nominais")],
+      ["Leitura", "Linhas verticais em outubro dos anos de eleição geral. O rótulo à direita indica o último resultado nominal."],
+    ]) },
+    "g-esferas": { k: "NFSP", t: "Resultado primário por esfera de governo", c: () => notas([
+      ["Indicador", "Resultado primário acumulado em 12 meses, % do PIB, por esfera."],
+      ["Fonte", "BCB/SGS 7869 (Governo Federal sem INSS), 7870 (INSS), 5786 (governos regionais) e 5789 (empresas estatais)."],
+      ["Tratamento", "Sinal invertido em relação às NFSP (superávit positivo). A soma das esferas, acrescida do Banco Central, corresponde ao resultado do setor público consolidado."],
+      ["Leitura", "Separa o resultado do Tesouro do déficit do regime geral de previdência."],
+    ]) },
+    "g-juros-dec": { k: "NFSP", t: "Decomposição do déficit nominal", c: () => notas([
+      ["Indicador", "Juros nominais e déficit primário do setor público consolidado, 12 meses, % do PIB, na convenção das NFSP (déficit positivo)."],
+      ["Fonte", "BCB/SGS 5760 e 5793."],
+      ["Cálculo", eq("déficit nominal = juros nominais + déficit primário")],
+      ["Leitura", "A área sombreada mostra a contribuição dos juros. Primário negativo nesta convenção indica superávit."],
+    ]) },
+    "g-divida": { k: "Estoque", t: "DBGG e DLSP: observado e projeções", c: () => notas([
+      ["Observado", "DBGG (BCB/SGS 13762, metodologia a partir de 2008) e DLSP (BCB/SGS 4513), % do PIB, mensal."],
+      ["Focus", `Mediana das projeções de mercado para DBGG e DLSP em fim de ano, coletada em ${dataBR(D.focus.data)}.`],
+      ["Proposta 2+4", "Tabela 1 de Salto e Garrote (2026): DBGG simulada pelos autores, com dívida remunerada à Selic, Selic de 8% a partir de 2030 e primário crescente até 2% do PIB em 2032."],
+      ["IFI", "RAF 117, Tabela 21: DBGG em 2030 e 2036 no cenário base (juro real de longo prazo de 5,0%) e com juro neutro na mediana das medidas (6,1%)."],
+      ["Ressalva", "Projeções de fontes distintas usam hipóteses diferentes de juros, crescimento e primário; não são estritamente comparáveis."],
+    ]) },
+    "g-custo": { k: "Juros", t: "Taxa implícita da DBGG, Selic e PIB nominal", c: () => notas([
+      ["Taxa implícita", "Juros nominais apropriados sobre a DBGG, acumulados em 12 meses, divididos pelo estoque médio. Fonte: BCB, tabela especial Tximplnp.xlsx."],
+      ["Selic", "Composição em 12 meses da Selic mensal anualizada (BCB/SGS 4189)."],
+      ["PIB nominal", "Variação do PIB acumulado em 12 meses a preços correntes sobre o mesmo período do ano anterior (BCB/SGS 4382)."],
+      ["Leitura", "Se i > γ, a razão dívida/PIB cresce com primário nulo:" + eq("Δd ≈ d · (i − γ)/(1 + γ) − s")],
+      ["Ressalva", "A taxa implícita do BC difere do custo médio da DPMFi divulgado pelo Tesouro (12,68% em junho, citado por Lara Resende)."],
+    ]) },
+    "g-real": { k: "Juros", t: "Juro real ex-ante e estimativas de juro neutro", c: () => notas([
+      ["Cálculo", eq("r ex-ante = (1 + Selic do mês anualizada)/(1 + IPCA esperado 12 meses) − 1") + "Expectativa: mediana suavizada do Focus para os 12 meses seguintes, média do mês."],
+      ["Fonte", "BCB/SGS 4189; BCB, Focus (ExpectativasMercadoInflacao12Meses)."],
+      ["Referências", lista(["IFI, RAF 117: mediana de 25 medidas de juro neutro, 6,1% (3º tri/2026).", "BCB, Relatório de Inflação de jun/2023: mediana de 4,8%, usada por Salto e Garrote.", "Proposta 2+4: juro real de 4% (Selic de 8% com IPCA de 4%)."])],
+    ]) },
+    "g-index": { k: "Juros", t: "DPMFi por indexador", c: () => notas([
+      ["Indicador", "Participação de cada indexador na dívida mobiliária federal interna em mercado (posição em carteira), % do total."],
+      ["Fonte", "BCB/SGS 4173 (câmbio), 4174 (TR), 4175 (IGP-M), 4176 (IGP-DI), 4177 (Selic), 4178 (prefixado), 4179 (TJLP) e 4180 (outros)."],
+      ["Tratamento", "O SGS não publica a parcela atrelada ao IPCA; ela é obtida por resíduo:" + eq("IPCA = 100 − soma dos demais indexadores")],
+      ["Leitura", "A parcela em Selic repassa variações da taxa básica ao custo da dívida no mesmo mês; prefixados e IPCA, apenas na rolagem."],
+    ]) },
+    "g-rtn": { k: "RTN", t: "Receita líquida e despesa total do Governo Central", c: () => notas([
+      ["Indicador", "Receita líquida (receita total menos transferências por repartição) e despesa primária total do Governo Central, % do PIB."],
+      ["Fonte", "Tesouro Nacional, Resultado do Tesouro Nacional: tabela 2.1-A (anual, % do PIB) e tabela 1.1 (mensal, valores correntes)."],
+      ["Último ponto", `Soma de 12 meses até ${mesAno(R.acum12.ate)} dividida pelo PIB acumulado em 12 meses (BCB/SGS 4382).`],
+      ["Proposta 2+4", "Trajetórias de despesa e receita líquida da Tabela 1 de Salto e Garrote (2026)."],
+    ]) },
+    "g-desp": { k: "RTN", t: "Composição da despesa primária", c: () => notas([
+      ["Grupos", lista(["Previdência: benefícios do RGPS (linha 4.1).", "Pessoal e encargos sociais (4.2).", "Outras despesas obrigatórias (4.3), inclusive BPC, abono e seguro-desemprego.", "Despesas do Poder Executivo sujeitas à programação financeira (4.4): discricionárias e obrigatórias com controle de fluxo."])],
+      ["Fonte", "Tesouro Nacional, RTN, tabela 2.1-A; último ponto, 12 meses até " + mesAno(R.acum12.ate) + "."],
+      ["Ressalva", "O pico de 2020 reflete as despesas extraordinárias da pandemia."],
+    ]) },
+    "g-heat": { k: "Sustentabilidade", t: "Superávit primário de estabilização", c: () => notas([
+      ["Fórmula", eq("s* = d · (r − g)/(1 + g)") + "Em estado estacionário, equivalente a s* = d · (i − γ)/(1 + γ) em termos nominais."],
+      ["Variáveis", "d: dívida bruta em % do PIB; r: juro real implícito da dívida, deflacionado pelo deflator do PIB; g: crescimento real do PIB."],
+      ["Leituras", "A tabela abaixo do gráfico traduz cada posição do debate em (d, r, g). Os parâmetros de Lara Resende e Nogueira Batista Jr. são interpretação deste painel."],
+      ["Referência", "IFI, RAF 117, Tabela 22, com d = 78,6% (dez/2025)."],
+    ]) },
+    "g-sim": { k: "Cenários", t: "Trajetória simulada da DBGG até 2035", c: () => {
+      const pars = CENARIOS.map(c => `<tr><td><span class="pt" style="background:${tok(c.cor)}"></span>${c.nome}</td><td class="n">${trilha(c.selic, [0, 1, 3, 8])}</td><td class="n">${trilha(c.prim, [0, 1, 3, 8])}</td><td class="n">${trilha(c.ipca, [0, 1, 3, 8])}</td><td class="n">${trilha(c.g, [0, 1, 3, 8])}</td></tr>`).join("");
+      return notas([
+        ["Dinâmica", eq("d<sub>t</sub> = d<sub>t−1</sub> · (1 + i<sub>t</sub>)/(1 + γ<sub>t</sub>) − s<sub>t</sub>") + eq("i<sub>t</sub> = i<sub>t−1</sub> + ρ · (Selic<sub>t</sub> + spread − i<sub>t−1</sub>)") + eq("1 + γ<sub>t</sub> = (1 + g<sub>t</sub>) · (1 + IPCA<sub>t</sub> + 0,6 p.p.)") + "Juros do ano: d<sub>t−1</sub> · i<sub>t</sub>/(1 + γ<sub>t</sub>); resultado nominal = s<sub>t</sub> − juros."],
+        ["Condições iniciais", `DBGG de fim de 2026 projetada pelo Focus (${fmt(D0)}% do PIB); custo inicial igual à taxa implícita da DBGG em ${mesAno(uI.d)} (${fmt(I0, 2)}%); Selic de partida do cenário próprio: ${fmt(SELIC0, 2)}%.`],
+        ["Hipóteses de juros", lista([
+          `<b>Calibrada ao Focus</b> (padrão): ρ = 0,75 e spread de ${fmt(HIP.focus.sp, 2)} p.p., obtido por mínimos quadrados para reproduzir a DBGG do Focus de 2027 a 2030. O spread negativo indica que, nas projeções de mercado, o custo líquido da dívida bruta fica abaixo da Selic, pois os ativos do governo também são remunerados.`,
+          "<b>Juros = Selic</b>: ρ = 1, spread nulo. Hipótese de Salto e Garrote; reproduz a Tabela 1 dos autores.",
+          "<b>IFI</b>: ρ = 0,5, spread de 0,68 p.p., estimados no RAF 117 para a taxa implícita da DBGG de 2008 a 2025."])],
+        ["Parâmetros", `Valores para 2027 · 2028 · 2030 · 2035 (%).<div class="tabela-x"><table><thead><tr><th>Cenário</th><th class="n">Selic</th><th class="n">Primário</th><th class="n">IPCA</th><th class="n">PIB real</th></tr></thead><tbody>${pars}</tbody></table></div>`],
+        ["Fontes dos cenários", lista([
+          "Mercado: medianas do Focus; Selic, IPCA e PIB mantidos no valor de 2030 nos anos seguintes.",
+          "2+4: Tabela 1 de Salto e Garrote (2026).",
+          "Eu Acuso: Selic média de 10,5% em 2027 (corte em 12 meses), 7,5% em 2028 e redução do spread de segurança até 5,5% em 2032; primário mantido em −0,5%. Interpretação deste painel.",
+          "Choque… nos outros: Selic de 11%, 9% e 8% a partir de 2029; primário de 0% em 2027, +0,25 p.p. ao ano até 1%. Interpretação deste painel."])],
+        ["Limitações", "Exercício aritmético: não modela prêmio de risco, câmbio, expectativas, efeitos do ajuste sobre o crescimento nem ajustes patrimoniais da dívida (reconhecimentos, privatizações, operações do BC). Selic tratada como média anual."],
+      ]);
+    } },
+  };
+  METODO["g-sim"].larga = true;
+
+  const GERAL = () => notas([
+    ["Convenções", "NFSP do BCB vêm com sinal de necessidade (+ = déficit). No painel, os resultados seguem a convenção de resultado (superávit positivo); juros aparecem como despesa (negativos) nos gráficos de resultado e como custo (positivos) nos indicadores."],
+    ["Juro real", "Ex-ante: Selic do mês anualizada deflacionada pela expectativa de IPCA 12 meses à frente (Focus). Na aritmética da estabilização, o juro real é o da dívida, deflacionado pelo deflator do PIB, como na IFI."],
+    ["Fontes", lista([
+      "Banco Central: SGS (NFSP, dívida, Selic, IPCA, PIB, DPMFi, reservas), Focus (projeções anuais e IPCA 12 meses) e tabela especial de taxas implícitas.",
+      "Tesouro Nacional: Resultado do Tesouro Nacional (série histórica).",
+      "IBGE: Contas Nacionais Trimestrais (SIDRA 5932).",
+      "IFI: Relatório de Acompanhamento Fiscal nº 117 (Tabelas 19 a 22).",
+      "Salto e Garrote (2026), Lara Resende (2026) e Nogueira Batista Jr. (2026), em <span class=\"cod\">Debate Ajuste Fiscal e Austeridade/00 Textos-âncora/textos/</span>."])],
+    ["Atualização", `Dados coletados em ${dataBR(D.gerado_em)} por <span class="cod">python src/painel_fiscal_dados.py</span>, que grava <span class="cod">data/fiscal/</span> e <span class="cod">painel_fiscal/dados.js</span>.`],
+    ["Simulação", "Equação, condições iniciais, hipóteses de juros e parâmetros dos cenários na nota técnica do gráfico de trajetória (seção Cenários)."],
+    ["Não incluído", "Comparação internacional do resultado primário (FMI, Fiscal Monitor) e custo médio da DPMFi (Tesouro, RMD)."],
+  ]);
+
   const ORDEM = ["dbgg", "dlsp", "dbgg_rs", "dlsp_rs", "primario_spc", "juros_spc", "nominal_spc", "primario_gc", "primario_gf_sem_inss", "primario_inss", "primario_regionais", "primario_estatais",
     "tx_impl_dbgg", "tx_impl_dlsp", "selic_mes", "selic_12m", "ipca_12m", "focus_ipca12m", "juro_real_exante", "juro_real_expost", "pib_nominal_var", "pib_real_var", "pib_12m_rs",
     "dpmfi_selic", "dpmfi_pre", "dpmfi_ipca", "dpmfi_cambio", "dpmfi_prazo", "reservas"];
-  document.getElementById("t-series").innerHTML = ORDEM.filter(k => D.meta[k] && S[k]).map(k => {
-    const m = D.meta[k], u = ultimo(k), grande = Math.abs(u.v) > 1000;
-    return `<tr><td>${m.nome}${m.nota ? `<br><span class="cod">${m.nota}</span>` : ""}</td><td class="n">${fmt(u.v, grande ? 0 : 2)}</td><td>${m.unidade}</td><td class="n">${mesAno(u.d)}</td><td class="cod">${m.fonte}</td></tr>`;
-  }).join("");
+  const SERIES = () => `<p style="margin:10px 0 0">Último valor de cada série. Séries completas em <span class="cod">data/fiscal/series_mensais.csv</span>.</p><div class="tabela-x"><table><thead><tr><th>Série</th><th class="n">Último valor</th><th>Unidade</th><th class="n">Referência</th><th>Fonte</th></tr></thead><tbody>` +
+    ORDEM.filter(k => D.meta[k] && S[k]).map(k => {
+      const m = D.meta[k], u = ultimo(k), grande = Math.abs(u.v) > 1000;
+      return `<tr><td>${m.nome}${m.nota ? `<br><span class="cod">${m.nota}</span>` : ""}</td><td class="n">${fmt(u.v, grande ? 0 : 2)}</td><td>${m.unidade}</td><td class="n">${mesAno(u.d)}</td><td class="cod">${m.fonte}</td></tr>`;
+    }).join("") + `</tbody></table></div>`;
+
+  // painel sobreposto
+  const modal = document.getElementById("modal"), caixa = modal.querySelector(".caixa");
+  let origem = null;
+  function abre(k, titulo, html, larga, botao) {
+    origem = botao || document.activeElement;
+    document.getElementById("modal-k").textContent = k;
+    document.getElementById("modal-tit").textContent = titulo;
+    document.getElementById("modal-corpo").innerHTML = html;
+    caixa.classList.toggle("larga", !!larga);
+    modal.hidden = false; document.body.classList.add("travado");
+    document.getElementById("modal-corpo").scrollTop = 0;
+    document.getElementById("modal-fechar").focus();
+  }
+  function fecha() { modal.hidden = true; document.body.classList.remove("travado"); if (origem) origem.focus(); }
+  document.getElementById("modal-fechar").addEventListener("click", fecha);
+  modal.addEventListener("click", e => { if (e.target === modal) fecha(); });
+  document.addEventListener("keydown", e => {
+    if (modal.hidden) return;
+    if (e.key === "Escape") fecha();
+    if (e.key === "Tab") {
+      const f = [...caixa.querySelectorAll("button, a[href], input, [tabindex]")].filter(x => !x.disabled);
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+  const ICONE = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 7.2v4M8 4.9v.1" stroke-linecap="round"/></svg>';
+  document.querySelectorAll(".info[data-metodo]").forEach(b => {
+    const m = METODO[b.dataset.metodo];
+    b.innerHTML = ICONE + "Metodologia";
+    b.setAttribute("aria-haspopup", "dialog");
+    b.setAttribute("aria-label", "Metodologia: " + m.t);
+    b.addEventListener("click", () => abre("Metodologia · " + m.k, m.t, m.c(), m.larga, b));
+  });
+  document.getElementById("abrir-metodo").addEventListener("click", e => abre("Notas técnicas", "Metodologia e fontes", GERAL(), false, e.currentTarget));
+  document.getElementById("abrir-series").addEventListener("click", e => abre("Dados", "Séries de dados", SERIES(), true, e.currentTarget));
+
+  // ---------- menu que acompanha a rolagem
+  const links = [...document.querySelectorAll("#menu a[href^='#']")];
+  const secoes = links.map(a => document.querySelector(a.getAttribute("href")));
+  const barra = document.getElementById("progresso");
+  function ativo() {
+    const y = window.scrollY + window.innerHeight * 0.3;
+    let i = 0;
+    secoes.forEach((s, k) => { if (s.offsetTop <= y) i = k; });
+    links.forEach((a, k) => a.setAttribute("aria-current", k === i ? "true" : "false"));
+    const fim = document.documentElement.scrollHeight - window.innerHeight;
+    barra.style.width = (fim > 0 ? Math.min(100, window.scrollY / fim * 100) : 0) + "%";
+    const atual = links[i];
+    const lista = atual.closest("ol");
+    if (lista.scrollWidth > lista.clientWidth) {
+      const li = atual.parentElement;
+      if (li.offsetLeft < lista.scrollLeft || li.offsetLeft + li.offsetWidth > lista.scrollLeft + lista.clientWidth) lista.scrollLeft = li.offsetLeft - 20;
+    }
+  }
+  let pendente = false;
+  window.addEventListener("scroll", () => { if (!pendente) { pendente = true; requestAnimationFrame(() => { pendente = false; ativo(); }); } }, { passive: true });
 
   // ---------- início
-  rotulos(); tabelaSim(); desenha(); calc();
-  window.addEventListener("resize", () => graficos.forEach(g => echarts.getInstanceByDom(g.el)?.resize()));
+  rotulos(); tabelaSim(); ativo();
+  // o ECharts guarda a largura dos textos medidos; o primeiro desenho espera a Montserrat (ou 2,5 s)
+  let iniciado = false;
+  const iniciar = () => { if (iniciado) return; iniciado = true; desenha(); aplica(primeiro[0], primeiro[1]); };
+  if (document.fonts && document.fonts.load) {
+    Promise.all(["400 12px Montserrat", "600 12px Montserrat"].map(f => document.fonts.load(f))).then(iniciar, iniciar);
+    setTimeout(iniciar, 2500);
+  } else iniciar();
+  const ro = new ResizeObserver(es => es.forEach(e => echarts.getInstanceByDom(e.target)?.resize()));
+  graficos.forEach(g => ro.observe(g.el));
+  window.addEventListener("resize", ativo);
   const tema = () => { desenha(); tabelaSim(); };
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", tema);
   new MutationObserver(tema).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
