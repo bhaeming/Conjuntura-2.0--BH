@@ -8,78 +8,90 @@
 :root {
   --bg: #e8ebf0; --bg-2: #dfe4eb; --surface: #f6f7f9; --surface-2: #eceff3;
   --ink: #1e293b; --ink-2: #475569; --muted: #6b7686; --line: #d2d8e0; --grid: #dfe3e9;
-  --accent: #2f5b8f; --accent-ink: #ffffff; --accent-soft: #dde6f1;
-  --s1: #2f62a3; --s2: #c0773a; --s3: #16917c; --s4: #9a7420; --s5: #9a5394; --ref: #8a94a3;
-  --heat-lo: #eef1f5; --heat-hi: #2f5b8f; --veu: rgba(30, 41, 59, .42);
+  --accent: #1d3a66; --accent-ink: #ffffff; --accent-soft: #dde6f1;
+  --navy: #14284b; --navy-2: #1d3a66; --navy-ink: #f3f6fb; --navy-mut: #b3c2da; --navy-hi: #9fc0ec; --navy-line: rgba(255, 255, 255, .14);
+  --s1: #24548f; --s2: #c0773a; --s3: #16917c; --s4: #9a7420; --s5: #9a5394; --ref: #8a94a3;
+  --heat-lo: #eef1f5; --heat-hi: #14284b; --veu: rgba(20, 40, 75, .45);
   --f-sans: "Montserrat", "Segoe UI", Arial, sans-serif;
   --f-mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
-  --r: 8px; --topo: 60px;
+  --f-math: "Cambria Math", Cambria, "STIX Two Math", "Latin Modern Math", "Times New Roman", serif;
+  --r: 14px; --topo: 66px;
+  --gut: max(32px, env(safe-area-inset-left, 0px)); --gut-d: max(32px, env(safe-area-inset-right, 0px));
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #11161e; --bg-2: #161d27; --surface: #1b2330; --surface-2: #222b3a;
   --ink: #e4e9f0; --ink-2: #b2bccb; --muted: #8a95a6; --line: #2c3646; --grid: #263040;
   --accent: #7ea2d6; --accent-ink: #11161e; --accent-soft: #24324a;
+  --navy: #0d1a30; --navy-2: #1a3157; --navy-ink: #e9eef7; --navy-mut: #9fb0cc; --navy-hi: #8fb2e6; --navy-line: rgba(255, 255, 255, .1);
   --s1: #5b86cc; --s2: #bd7639; --s3: #21a08a; --s4: #a8822a; --s5: #ad62a6; --ref: #738096;
   --heat-lo: #222b3a; --heat-hi: #7ea2d6; --veu: rgba(5, 8, 12, .6); color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #11161e; --bg-2: #161d27; --surface: #1b2330; --surface-2: #222b3a;
   --ink: #e4e9f0; --ink-2: #b2bccb; --muted: #8a95a6; --line: #2c3646; --grid: #263040;
   --accent: #7ea2d6; --accent-ink: #11161e; --accent-soft: #24324a;
+  --navy: #0d1a30; --navy-2: #1a3157; --navy-ink: #e9eef7; --navy-mut: #9fb0cc; --navy-hi: #8fb2e6; --navy-line: rgba(255, 255, 255, .1);
   --s1: #5b86cc; --s2: #bd7639; --s3: #21a08a; --s4: #a8822a; --s5: #ad62a6; --ref: #738096;
   --heat-lo: #222b3a; --heat-hi: #7ea2d6; --veu: rgba(5, 8, 12, .6); color-scheme: dark }
 
 * { box-sizing: border-box }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topo) + 20px) }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
-body { background: var(--bg); color: var(--ink); font: 14.5px/1.6 var(--f-sans); margin: 0 }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface) }
+body { background: var(--bg); color: var(--ink); font: 15.5px/1.65 var(--f-sans); margin: 0 }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--navy) }
+math { font-family: var(--f-math); }
 body.travado { overflow: hidden }
 a { color: inherit }
 button { font-family: inherit }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
-.wrap { max-width: 1320px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)) }
+.wrap { max-width: 1880px; margin: 0 auto; padding-left: var(--gut); padding-right: var(--gut-d) }
 .num { font-variant-numeric: tabular-nums }
 .cod { font: 400 12px var(--f-mono); color: var(--muted) }
 
 /* cabeçalho */
-.topo { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line) }
-.topo .wrap { display: flex; align-items: center; gap: 20px; min-height: var(--topo); padding-block: 8px }
-.marca { display: grid; gap: 1px; text-decoration: none; margin-right: auto; min-width: 0 }
-.marca b { font: 700 15px/1.2 var(--f-sans); color: var(--accent); letter-spacing: .01em }
-.marca span { font-size: 12px; color: var(--muted) }
-.topo .ref { font-size: 12px; color: var(--muted); white-space: nowrap }
-.btn-topo { display: inline-flex; align-items: center; gap: 8px; font: 600 13px/1 var(--f-sans); color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 9px 13px; cursor: pointer; white-space: nowrap }
-.btn-topo:hover { border-color: var(--accent); color: var(--accent) }
+.topo { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--navy); border-bottom: 1px solid var(--navy-line); color: var(--navy-ink) }
+.topo .wrap { display: flex; align-items: center; gap: 24px; min-height: var(--topo); padding-block: 8px }
+.marca { display: grid; gap: 2px; text-decoration: none; margin-right: auto; min-width: 0 }
+.marca b { font: 700 16.5px/1.2 var(--f-sans); color: var(--navy-ink); letter-spacing: .01em }
+.marca span { font-size: 12.5px; color: var(--navy-mut) }
+.topo .ref { font-size: 12.5px; color: var(--navy-mut); white-space: nowrap }
+.btn-topo { display: inline-flex; align-items: center; gap: 8px; font: 600 13.5px/1 var(--f-sans); color: var(--navy-ink); background: rgba(255, 255, 255, .07); border: 1px solid var(--navy-line); border-radius: 999px; padding: 10px 16px; cursor: pointer; white-space: nowrap }
+.btn-topo:hover { background: rgba(255, 255, 255, .15) }
 .btn-topo svg { width: 16px; height: 16px; flex: none }
 
 /* abertura */
-.hero { background: linear-gradient(180deg, var(--bg-2), var(--bg)); border-bottom: 1px solid var(--line) }
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 40px; align-items: center; padding-block: 40px 44px }
-.kicker { font: 600 11.5px/1 var(--f-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted) }
-.hero h1 { font: 700 clamp(26px, 3.4vw, 38px)/1.15 var(--f-sans); margin: 12px 0 8px; text-wrap: balance; letter-spacing: -.01em }
-.hero .subt { font: 500 clamp(15px, 1.6vw, 18px)/1.4 var(--f-sans); color: var(--accent); margin: 0 0 14px; text-wrap: balance }
-.hero p.lede { color: var(--ink-2); max-width: 62ch; margin: 0 }
-.identidade { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 20px 22px }
-.identidade .rot { font: 600 11.5px/1 var(--f-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px }
-.formula { font: 500 clamp(16px, 1.8vw, 19px)/1.4 var(--f-mono); color: var(--ink); margin-bottom: 16px }
-.termos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px }
-.termo { border-top: 2px solid var(--line); padding-top: 8px }
-.termo b { display: block; font: 700 22px/1.1 var(--f-sans); color: var(--accent) }
-.termo small { display: block; color: var(--muted); font-size: 11.5px; line-height: 1.35; margin-top: 4px }
-.identidade .nota { font-size: 12.5px; color: var(--ink-2); margin: 14px 0 0; line-height: 1.5 }
+.hero { background: radial-gradient(1100px 520px at 88% -20%, var(--navy-2) 0%, transparent 65%), linear-gradient(180deg, var(--navy), var(--navy-2)); color: var(--navy-ink) }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 64px; align-items: center; padding-block: 64px 72px }
+.kicker { font: 600 12px/1 var(--f-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--navy-2) }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .kicker { color: var(--muted) } }
+:root[data-theme="dark"] .kicker { color: var(--muted) }
+.hero .kicker { color: var(--navy-hi) }
+.hero h1 { font: 700 clamp(32px, 3.8vw, 52px)/1.12 var(--f-sans); margin: 14px 0 10px; text-wrap: balance; letter-spacing: -.015em }
+.hero .subt { font: 500 clamp(17px, 1.7vw, 22px)/1.4 var(--f-sans); color: var(--navy-hi); margin: 0 0 18px; text-wrap: balance }
+.hero p.lede { color: var(--navy-mut); max-width: 66ch; margin: 0; font-size: 16px }
+.identidade { background: rgba(255, 255, 255, .05); border: 1px solid var(--navy-line); border-radius: 18px; padding: 26px 28px }
+.identidade .rot { font: 600 12px/1 var(--f-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--navy-hi); margin-bottom: 14px }
+.formula { color: var(--navy-ink); margin-bottom: 20px; overflow-x: auto }
+.formula math { font-size: clamp(26px, 2.4vw, 34px) }
+.termos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px }
+.termo { border-top: 2px solid var(--navy-line); padding-top: 10px }
+.termo b { display: flex; align-items: baseline; gap: 8px; font: 700 26px/1.1 var(--f-sans); color: var(--navy-ink) }
+.termo b math { font-size: 22px; font-weight: 400; color: var(--navy-hi) }
+.termo small { display: block; color: var(--navy-mut); font-size: 12.5px; line-height: 1.4; margin-top: 6px }
+.identidade .nota { font-size: 13.5px; color: var(--navy-mut); margin: 16px 0 0; line-height: 1.55 }
 
 /* menu lateral + conteúdo */
-.layout { display: grid; grid-template-columns: 272px minmax(0, 1fr); gap: 36px; align-items: start; padding-block: 28px 0 }
-.menu { position: sticky; top: calc(var(--topo) + env(safe-area-inset-top, 0px) + 20px); max-height: calc(100vh - var(--topo) - 40px); overflow-y: auto; scrollbar-width: thin }
-.menu .kicker { display: block; margin: 4px 12px 12px }
-.menu ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px }
-.menu a, .menu button.item { display: grid; gap: 3px; width: 100%; text-align: left; text-decoration: none; background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 10px 12px; cursor: pointer; color: var(--ink-2); transition: background .15s, border-color .15s }
+.layout { display: grid; grid-template-columns: 310px minmax(0, 1fr); gap: 56px; align-items: start; padding-block: 40px 0 }
+.menu { position: sticky; top: calc(var(--topo) + env(safe-area-inset-top, 0px) + 24px); max-height: calc(100vh - var(--topo) - 48px); overflow-y: auto; scrollbar-width: thin; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px 10px }
+.menu > .kicker { display: block; margin: 4px 14px 12px }
+.menu ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px }
+.menu a, .menu button.item { display: grid; gap: 4px; width: 100%; text-align: left; text-decoration: none; background: transparent; border: 0; border-radius: 12px; padding: 11px 14px; cursor: pointer; color: var(--ink-2); transition: background .2s, color .2s }
 .menu a:hover, .menu button.item:hover { background: var(--surface-2) }
 .menu .k { font: 600 10.5px/1 var(--f-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted) }
-.menu .t { font: 600 13.5px/1.35 var(--f-sans); color: var(--ink) }
-.menu .d { font-size: 12px; line-height: 1.45; color: var(--muted); display: none }
-.menu a[aria-current="true"] { background: var(--surface); border-color: var(--line) }
-.menu a[aria-current="true"] .t { color: var(--accent) }
+.menu .t { font: 600 14px/1.35 var(--f-sans); color: var(--ink) }
+.menu .d { font-size: 12.5px; line-height: 1.45; color: var(--navy-mut); display: none }
+.menu a[aria-current="true"] { background: var(--navy) }
+.menu a[aria-current="true"] .t { color: var(--navy-ink) }
+.menu a[aria-current="true"] .k { color: var(--navy-hi) }
 .menu a[aria-current="true"] .d { display: block }
 .menu .sep { height: 1px; background: var(--line); margin: 8px 12px }
 .menu .progresso { height: 2px; background: var(--line); margin: 14px 12px 0; border-radius: 2px; overflow: hidden }
@@ -87,38 +99,48 @@ button { font-family: inherit }
 
 /* seções */
 main { min-width: 0 }
-section.bloco { padding-block: 8px 44px }
-section.bloco + section.bloco { border-top: 1px solid var(--line); padding-top: 40px }
-.cab { display: grid; gap: 8px; margin-bottom: 20px; max-width: 82ch }
-.cab h2 { font: 700 clamp(20px, 2.3vw, 25px)/1.25 var(--f-sans); margin: 0; text-wrap: balance; letter-spacing: -.005em }
-.cab p { margin: 0; color: var(--ink-2) }
+section.bloco { padding-block: 4px 60px }
+section.bloco + section.bloco { padding-top: 8px }
+.cab { display: grid; gap: 10px; margin-bottom: 26px; max-width: 92ch }
+.cab h2 { font: 700 clamp(24px, 2.4vw, 32px)/1.22 var(--f-sans); margin: 0; text-wrap: balance; letter-spacing: -.01em; color: var(--navy) }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cab h2 { color: var(--ink) } }
+:root[data-theme="dark"] .cab h2 { color: var(--ink) }
+.cab p { margin: 0; color: var(--ink-2); font-size: 16px }
 
-.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden }
-.kpi { background: var(--surface); padding: 15px 17px; display: grid; gap: 4px; align-content: start }
-.kpi .rot { font-size: 12px; color: var(--ink-2); line-height: 1.35 }
-.kpi .val { font: 700 25px/1.1 var(--f-sans); font-variant-numeric: tabular-nums; color: var(--ink) }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 20px 22px; display: grid; gap: 6px; align-content: start }
+.kpi:nth-child(-n+2) { background: var(--navy); border-color: var(--navy) }
+.kpi:nth-child(-n+2) .rot, .kpi:nth-child(-n+2) .meta, .kpi:nth-child(-n+2) .val small { color: var(--navy-mut) }
+.kpi:nth-child(-n+2) .val { color: var(--navy-ink) }
+.kpi:nth-child(-n+2) .chip { background: rgba(255, 255, 255, .1); color: var(--navy-ink) }
+.kpi .rot { font-size: 13px; color: var(--ink-2); line-height: 1.35 }
+.kpi .val { font: 700 32px/1.1 var(--f-sans); font-variant-numeric: tabular-nums; color: var(--navy) }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .kpi .val { color: var(--ink) } }
+:root[data-theme="dark"] .kpi .val { color: var(--ink) }
 .kpi .val small { font: 500 12px var(--f-sans); color: var(--muted); margin-left: 4px }
 .kpi .meta { font-size: 11.5px; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; align-items: center }
 .chip { font: 500 11px/1 var(--f-mono); padding: 4px 7px; border-radius: 999px; background: var(--surface-2); color: var(--ink-2) }
 
-.grade { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 16px; align-items: start }
+.grade { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 22px; align-items: start }
 .grade.par { grid-template-columns: repeat(2, minmax(0, 1fr)) }
-.grade + .grade { margin-top: 16px }
-.painel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 16px 8px; min-width: 0 }
-.painel-cab { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 6px }
+.grade + .grade { margin-top: 22px }
+.painel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 22px 22px 10px; min-width: 0; box-shadow: 0 1px 2px rgba(20, 40, 75, .04), 0 8px 24px rgba(20, 40, 75, .04) }
+.painel-cab { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 8px }
 .painel-cab > div { min-width: 0 }
-.painel h3 { margin: 0 0 2px; font: 600 14.5px/1.35 var(--f-sans) }
-.painel .sub { margin: 0; font-size: 12px; color: var(--muted) }
+.painel h3 { margin: 0 0 3px; font: 600 16px/1.35 var(--f-sans); color: var(--navy) }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .painel h3 { color: var(--ink) } }
+:root[data-theme="dark"] .painel h3 { color: var(--ink) }
+.painel .sub { margin: 0; font-size: 13px; color: var(--muted) }
 .info { display: inline-flex; align-items: center; gap: 6px; flex: none; font: 600 12px/1 var(--f-sans); color: var(--ink-2); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px 6px 7px; cursor: pointer }
 .info:hover { color: var(--accent); border-color: var(--accent) }
 .info svg { width: 15px; height: 15px }
-.grafico { width: 100%; height: 350px }
-.grafico.alto { height: 410px }
-.grafico.baixo { height: 290px }
+.grafico { width: 100%; height: 420px }
+.grafico.alto { height: 500px }
+.grafico.baixo { height: 360px }
 .fonte { font-size: 11.5px; color: var(--muted); margin: 4px 0 8px; line-height: 1.45 }
 .ctrl { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px }
 .ctrl button, .seg button { font: 600 12px/1 var(--f-sans); color: var(--ink-2); background: var(--surface-2); border: 1px solid var(--line); padding: 7px 11px; border-radius: 999px; cursor: pointer }
-.ctrl button[aria-pressed="true"], .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent) }
+.ctrl button[aria-pressed="true"], .seg button[aria-pressed="true"] { background: var(--navy); color: var(--navy-ink); border-color: var(--navy) }
 
 .debate { display: grid; gap: 10px; min-width: 0 }
 .debate > h3 { margin: 2px 0 0; font: 600 11.5px/1 var(--f-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted) }
@@ -137,10 +159,10 @@ section.bloco + section.bloco { border-top: 1px solid var(--line); padding-top: 
 .campo label { font-size: 12.5px; color: var(--ink-2); display: flex; justify-content: space-between; gap: 8px }
 .campo label output { font: 500 12.5px var(--f-mono); color: var(--ink) }
 input[type="range"] { width: 100%; accent-color: var(--accent) }
-.resultado { background: var(--accent-soft); border-radius: var(--r); padding: 14px 16px }
-.resultado .rot { font-size: 12px; color: var(--ink-2) }
-.resultado b { display: block; font: 700 30px/1.1 var(--f-sans); margin: 4px 0; color: var(--accent) }
-.resultado small { color: var(--ink-2); font-size: 12px }
+.resultado { background: var(--navy); border-radius: var(--r); padding: 18px 20px }
+.resultado .rot { font-size: 13px; color: var(--navy-hi) }
+.resultado b { display: block; font: 700 36px/1.1 var(--f-sans); margin: 6px 0; color: var(--navy-ink) }
+.resultado small { color: var(--navy-mut); font-size: 12.5px }
 .seg { display: flex; flex-wrap: wrap; gap: 6px }
 .chk { display: flex; gap: 8px; align-items: center; font-size: 12.5px; color: var(--ink-2); margin-top: 8px }
 
@@ -161,13 +183,14 @@ td .pt { display: inline-block; width: 8px; height: 8px; border-radius: 50%; mar
 .prop dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 12.5px }
 .prop dt { color: var(--muted) }
 .prop dd { margin: 0 }
-.sim { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 16px; align-items: start }
+.sim { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 22px; align-items: start }
+.eq-inline math { font-size: 1.2em }
 
 /* painel de notas técnicas */
 .modal { position: fixed; inset: 0; z-index: 40; background: var(--veu); display: flex; align-items: center; justify-content: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)) }
 .modal[hidden] { display: none }
-.caixa { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; width: min(760px, 100%); max-height: min(86vh, 900px); display: flex; flex-direction: column; box-shadow: 0 24px 60px rgba(15, 23, 42, .25) }
-.caixa.larga { width: min(1040px, 100%) }
+.caixa { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 18px; width: min(920px, 100%); max-height: min(88vh, 980px); display: flex; flex-direction: column; box-shadow: 0 24px 60px rgba(15, 23, 42, .25) }
+.caixa.larga { width: min(1200px, 100%) }
 .caixa-cab { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 18px 20px 14px; border-bottom: 1px solid var(--line) }
 .caixa-cab h2 { margin: 6px 0 0; font: 700 18px/1.3 var(--f-sans); text-wrap: balance }
 .fechar { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 6px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); cursor: pointer }
@@ -180,22 +203,27 @@ td .pt { display: inline-block; width: 8px; height: 8px; border-radius: 50%; mar
 .notas dd:last-of-type, .notas dt:last-of-type { border-bottom: 0 }
 .notas p { margin: 0 0 6px } .notas p:last-child { margin: 0 }
 .notas ul { margin: 0; padding-left: 18px }
-.eq { font: 500 13px/1.5 var(--f-mono); background: var(--surface-2); border-radius: 6px; padding: 8px 10px; margin: 4px 0 6px; color: var(--ink); overflow-x: auto }
+.eq { background: var(--surface-2); border-radius: 10px; padding: 12px 18px; margin: 6px 0 8px; color: var(--navy); overflow-x: auto }
+.eq math { font-size: 1.45em; math-style: normal }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .eq { color: var(--ink) } }
+:root[data-theme="dark"] .eq { color: var(--ink) }
 .caixa-corpo .tabela-x { margin-top: 6px }
 
-footer { margin-top: 40px; border-top: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 12px }
-footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between }
+footer { margin-top: 48px; background: var(--navy); color: var(--navy-mut); font-size: 12.5px }
+footer .wrap { padding-block: 26px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between }
 
+@media (max-width: 1500px) { .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)) } .grade { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) } }
 @media (max-width: 1080px) {
-  :root { --topo: 56px }
+  :root { --topo: 58px; --gut: max(18px, env(safe-area-inset-left, 0px)); --gut-d: max(18px, env(safe-area-inset-right, 0px)) }
   html { scroll-padding-top: calc(var(--topo) + 64px) }
-  .layout { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 0 }
-  .menu { top: calc(var(--topo) + env(safe-area-inset-top, 0px)); z-index: 15; max-height: none; overflow: visible; background: var(--bg); margin: 0 calc(-1 * max(20px, env(safe-area-inset-left, 0px))); padding: 8px max(20px, env(safe-area-inset-left, 0px)); border-bottom: 1px solid var(--line) }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 0 }
+  .menu { top: calc(var(--topo) + env(safe-area-inset-top, 0px)); z-index: 15; max-height: none; overflow: visible; background: var(--bg); border: 0; border-bottom: 1px solid var(--line); border-radius: 0; margin: 0 calc(-1 * var(--gut)); padding: 8px var(--gut) }
   .menu > .kicker, .menu .progresso, .menu .d, .menu .k, .menu .sep { display: none !important }
   .menu ol { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none }
   .menu ol::-webkit-scrollbar { display: none }
   .menu li { flex: none }
-  .menu a, .menu button.item { padding: 7px 11px; border-color: var(--line); background: var(--surface); white-space: nowrap }
+  .menu a, .menu button.item { padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); white-space: nowrap }
+  .hero .wrap { padding-block: 40px 44px; gap: 28px }
   .menu .t { font-size: 12.5px }
   .hero .wrap, .grade, .grade.par, .sim { grid-template-columns: minmax(0, 1fr) }
   .propostas { grid-template-columns: repeat(2, minmax(0, 1fr)) }
@@ -204,8 +232,10 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
 @media (max-width: 640px) {
   .propostas { grid-template-columns: minmax(0, 1fr) }
   .topo .ref, .marca span, .btn-topo .txt { display: none }
-  .grafico { height: 290px } .grafico.alto { height: 330px }
-  .kpi .val { font-size: 21px }
+  .grafico { height: 310px } .grafico.alto { height: 360px } .grafico.baixo { height: 300px }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px }
+  .kpi { padding: 14px 15px }
+  .kpi .val { font-size: 23px }
   .termos { grid-template-columns: minmax(0, 1fr) }
   .notas { grid-template-columns: minmax(0, 1fr) }
   .notas dt { border-bottom: 0; padding-bottom: 0 }
@@ -234,11 +264,11 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
     </div>
     <div class="identidade" aria-label="Dinâmica da dívida com os valores atuais">
       <div class="rot">Dinâmica da razão dívida/PIB</div>
-      <div class="formula">Δd ≈ d · (i − γ)/(1 + γ) − s</div>
+      <div class="formula"><math display="block"><mi mathvariant="normal">Δ</mi><mi>d</mi><mo>≈</mo><mi>d</mi><mo>·</mo><mfrac><mrow><mi>i</mi><mo>−</mo><mi>γ</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi>γ</mi></mrow></mfrac><mo>−</mo><mi>s</mi></math></div>
       <div class="termos">
-        <div class="termo"><b class="num" id="h-i">–</b><small>i · taxa implícita da DBGG, 12 meses</small></div>
-        <div class="termo"><b class="num" id="h-g">–</b><small>γ · variação do PIB nominal, 12 meses</small></div>
-        <div class="termo"><b class="num" id="h-s">–</b><small>s · resultado primário, % do PIB, 12 meses</small></div>
+        <div class="termo"><b class="num"><math><mi>i</mi></math><span id="h-i">–</span></b><small>taxa implícita da DBGG, 12 meses</small></div>
+        <div class="termo"><b class="num"><math><mi>γ</mi></math><span id="h-g">–</span></b><small>variação do PIB nominal, 12 meses</small></div>
+        <div class="termo"><b class="num"><math><mi>s</mi></math><span id="h-s">–</span></b><small>resultado primário, % do PIB, 12 meses</small></div>
       </div>
       <p class="nota" id="h-nota">–</p>
     </div>
@@ -406,7 +436,7 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
       <div class="cab">
         <span class="kicker">Sustentabilidade</span>
         <h2>Superávit primário de estabilização</h2>
-        <p>Em estado estacionário, o primário que estabiliza a dívida é <span class="num">s* = d · (r − g)/(1 + g)</span>, com d a dívida em % do PIB, r o juro real da dívida e g o crescimento real. É a formulação de Salto e Garrote e da Tabela 22 da IFI.</p>
+        <p>Em estado estacionário, o primário que estabiliza a dívida é <span class="eq-inline"><math><msup><mi>s</mi><mo>*</mo></msup><mo>=</mo><mi>d</mi><mo>·</mo><mfrac><mrow><mi>r</mi><mo>−</mo><mi>g</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi>g</mi></mrow></mfrac></math></span>, com <math><mi>d</mi></math> a dívida em % do PIB, <math><mi>r</mi></math> o juro real da dívida e <math><mi>g</mi></math> o crescimento real. É a formulação de Salto e Garrote e da Tabela 22 da IFI.</p>
       </div>
       <div class="grade">
         <div class="painel">
@@ -535,14 +565,14 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
       animation: false,
       textStyle: { fontFamily: FONTE, color: ink2 },
       grid: { left: 8, right: 16, top: 42, bottom: 8, containLabel: true },
-      legend: { top: 0, left: 0, icon: "roundRect", itemWidth: 14, itemHeight: 3, itemGap: 18, textStyle: { color: ink2, fontSize: 11.5, fontFamily: FONTE } },
+      legend: { top: 0, left: 0, icon: "roundRect", itemWidth: 16, itemHeight: 3, itemGap: 20, textStyle: { color: ink2, fontSize: 12.5, fontFamily: FONTE } },
       tooltip: {
         trigger: "axis", confine: true, backgroundColor: tok("--surface"), borderColor: tok("--line"),
         textStyle: { color: tok("--ink"), fontSize: 12, fontFamily: FONTE }, axisPointer: { type: "line", lineStyle: { color: muted, width: 1 } },
       },
       xAxis: { type: "time", axisLine: { lineStyle: { color: tok("--line") } }, axisTick: { show: false },
-               axisLabel: { color: muted, fontSize: 11, hideOverlap: true, formatter: v => String(new Date(v).getUTCFullYear()) }, splitLine: { show: false } },
-      yAxis: { type: "value", axisLabel: { color: muted, fontSize: 11, formatter: v => fmt(v, 0) }, splitLine: { lineStyle: { color: grid } } },
+               axisLabel: { color: muted, fontSize: 12, hideOverlap: true, formatter: v => String(new Date(v).getUTCFullYear()) }, splitLine: { show: false } },
+      yAxis: { type: "value", axisLabel: { color: muted, fontSize: 12, formatter: v => fmt(v, 0) }, splitLine: { lineStyle: { color: grid } } },
       ...extra,
     };
   }
@@ -887,7 +917,21 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
   document.getElementById("c-ref").addEventListener("change", () => redesenha("g-sim"));
 
   // ---------- notas técnicas
-  const eq = t => `<div class="eq">${t}</div>`;
+  const eq = m => `<div class="eq"><math display="block">${m}</math></div>`;
+  const sub = (b, s) => `<msub>${b}${s}</msub>`;
+  const t1 = "<mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow>";
+  const EQ = {
+    din: `<mi mathvariant="normal">Δ</mi><mi>d</mi><mo>≈</mo><mi>d</mi><mo>·</mo><mfrac><mrow><mi>i</mi><mo>−</mo><mi>γ</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi>γ</mi></mrow></mfrac><mo>−</mo><mi>s</mi>`,
+    nominal: `<mtext>resultado nominal</mtext><mo>=</mo><mtext>resultado primário</mtext><mo>−</mo><mtext>juros nominais</mtext>`,
+    decomp: `<mtext>déficit nominal</mtext><mo>=</mo><mtext>juros nominais</mtext><mo>+</mo><mtext>déficit primário</mtext>`,
+    real: `<msup><mi>r</mi><mtext>ex-ante</mtext></msup><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo>${sub("<mi>i</mi>", "<mtext>Selic</mtext>")}</mrow><mrow><mn>1</mn><mo>+</mo><msubsup><mi>π</mi><mn>12</mn><mi>e</mi></msubsup></mrow></mfrac><mo>−</mo><mn>1</mn>`,
+    ipca: `${sub("<mi>w</mi>", "<mtext>IPCA</mtext>")}<mo>=</mo><mn>100</mn><mo>−</mo><munder><mo>∑</mo><mrow><mi>k</mi><mo>≠</mo><mtext>IPCA</mtext></mrow></munder>${sub("<mi>w</mi>", "<mi>k</mi>")}`,
+    sstar: `<msup><mi>s</mi><mo>*</mo></msup><mo>=</mo><mi>d</mi><mo>·</mo><mfrac><mrow><mi>r</mi><mo>−</mo><mi>g</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi>g</mi></mrow></mfrac><mo>=</mo><mi>d</mi><mo>·</mo><mfrac><mrow><mi>i</mi><mo>−</mo><mi>γ</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi>γ</mi></mrow></mfrac>`,
+    sim1: `${sub("<mi>d</mi>", "<mi>t</mi>")}<mo>=</mo>${sub("<mi>d</mi>", t1)}<mo>·</mo><mfrac><mrow><mn>1</mn><mo>+</mo>${sub("<mi>i</mi>", "<mi>t</mi>")}</mrow><mrow><mn>1</mn><mo>+</mo>${sub("<mi>γ</mi>", "<mi>t</mi>")}</mrow></mfrac><mo>−</mo>${sub("<mi>s</mi>", "<mi>t</mi>")}`,
+    sim2: `${sub("<mi>i</mi>", "<mi>t</mi>")}<mo>=</mo>${sub("<mi>i</mi>", t1)}<mo>+</mo><mi>ρ</mi><mo>·</mo><mo>(</mo>${sub("<mtext>Selic</mtext>", "<mi>t</mi>")}<mo>+</mo><mtext>spread</mtext><mo>−</mo>${sub("<mi>i</mi>", t1)}<mo>)</mo>`,
+    sim3: `<mn>1</mn><mo>+</mo>${sub("<mi>γ</mi>", "<mi>t</mi>")}<mo>=</mo><mo>(</mo><mn>1</mn><mo>+</mo>${sub("<mi>g</mi>", "<mi>t</mi>")}<mo>)</mo><mo>·</mo><mo>(</mo><mn>1</mn><mo>+</mo>${sub("<mi>π</mi>", "<mi>t</mi>")}<mo>+</mo><mi>δ</mi><mo>)</mo><mo>,</mo><mspace width="0.8em"></mspace><mi>δ</mi><mo>=</mo><mn>0,6</mn><mtext>&#160;p.p.</mtext>`,
+    sim4: `${sub("<mtext>juros</mtext>", "<mi>t</mi>")}<mo>=</mo><mfrac><mrow>${sub("<mi>d</mi>", t1)}<mo>·</mo>${sub("<mi>i</mi>", "<mi>t</mi>")}</mrow><mrow><mn>1</mn><mo>+</mo>${sub("<mi>γ</mi>", "<mi>t</mi>")}</mrow></mfrac><mo>,</mo><mspace width="1.2em"></mspace>${sub("<mtext>nominal</mtext>", "<mi>t</mi>")}<mo>=</mo>${sub("<mi>s</mi>", "<mi>t</mi>")}<mo>−</mo>${sub("<mtext>juros</mtext>", "<mi>t</mi>")}`,
+  };
   const notas = itens => `<dl class="notas">${itens.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`;
   const lista = xs => `<ul>${xs.map(x => `<li>${x}</li>`).join("")}</ul>`;
   const trilha = (arr, idx) => idx.map(t => fmt(arr[t], 1)).join(" · ");
@@ -895,7 +939,7 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
     "g-nfsp": { k: "NFSP", t: "Resultado primário, juros nominais e resultado nominal", c: () => notas([
       ["Indicador", "Necessidades de financiamento do setor público consolidado (governo central, governos regionais e estatais, exceto Petrobras e Eletrobras), acumuladas em 12 meses, em % do PIB."],
       ["Fonte", "BCB/SGS 5793 (primário), 5760 (juros nominais) e 5727 (nominal), conceito sem desvalorização cambial."],
-      ["Tratamento", "Sinal invertido em relação às NFSP: superávit positivo, déficit negativo. Os juros são plotados com sinal negativo, como despesa." + eq("resultado nominal = resultado primário − juros nominais")],
+      ["Tratamento", "Sinal invertido em relação às NFSP: superávit positivo, déficit negativo. Os juros são plotados com sinal negativo, como despesa." + eq(EQ.nominal)],
       ["Leitura", "Linhas verticais em outubro dos anos de eleição geral. O rótulo à direita indica o último resultado nominal."],
     ]) },
     "g-esferas": { k: "NFSP", t: "Resultado primário por esfera de governo", c: () => notas([
@@ -907,7 +951,7 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
     "g-juros-dec": { k: "NFSP", t: "Decomposição do déficit nominal", c: () => notas([
       ["Indicador", "Juros nominais e déficit primário do setor público consolidado, 12 meses, % do PIB, na convenção das NFSP (déficit positivo)."],
       ["Fonte", "BCB/SGS 5760 e 5793."],
-      ["Cálculo", eq("déficit nominal = juros nominais + déficit primário")],
+      ["Cálculo", eq(EQ.decomp)],
       ["Leitura", "A área sombreada mostra a contribuição dos juros. Primário negativo nesta convenção indica superávit."],
     ]) },
     "g-divida": { k: "Estoque", t: "DBGG e DLSP: observado e projeções", c: () => notas([
@@ -921,18 +965,18 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
       ["Taxa implícita", "Juros nominais apropriados sobre a DBGG, acumulados em 12 meses, divididos pelo estoque médio. Fonte: BCB, tabela especial Tximplnp.xlsx."],
       ["Selic", "Composição em 12 meses da Selic mensal anualizada (BCB/SGS 4189)."],
       ["PIB nominal", "Variação do PIB acumulado em 12 meses a preços correntes sobre o mesmo período do ano anterior (BCB/SGS 4382)."],
-      ["Leitura", "Se i > γ, a razão dívida/PIB cresce com primário nulo:" + eq("Δd ≈ d · (i − γ)/(1 + γ) − s")],
+      ["Leitura", "Se <math><mi>i</mi><mo>&gt;</mo><mi>γ</mi></math>, a razão dívida/PIB cresce com primário nulo:" + eq(EQ.din)],
       ["Ressalva", "A taxa implícita do BC difere do custo médio da DPMFi divulgado pelo Tesouro (12,68% em junho, citado por Lara Resende)."],
     ]) },
     "g-real": { k: "Juros", t: "Juro real ex-ante e estimativas de juro neutro", c: () => notas([
-      ["Cálculo", eq("r ex-ante = (1 + Selic do mês anualizada)/(1 + IPCA esperado 12 meses) − 1") + "Expectativa: mediana suavizada do Focus para os 12 meses seguintes, média do mês."],
+      ["Cálculo", eq(EQ.real) + "<math><msub><mi>i</mi><mtext>Selic</mtext></msub></math>: Selic do mês, anualizada. <math><msubsup><mi>π</mi><mn>12</mn><mi>e</mi></msubsup></math>: mediana suavizada do Focus para o IPCA dos 12 meses seguintes, média do mês."],
       ["Fonte", "BCB/SGS 4189; BCB, Focus (ExpectativasMercadoInflacao12Meses)."],
       ["Referências", lista(["IFI, RAF 117: mediana de 25 medidas de juro neutro, 6,1% (3º tri/2026).", "BCB, Relatório de Inflação de jun/2023: mediana de 4,8%, usada por Salto e Garrote.", "Proposta 2+4: juro real de 4% (Selic de 8% com IPCA de 4%)."])],
     ]) },
     "g-index": { k: "Juros", t: "DPMFi por indexador", c: () => notas([
       ["Indicador", "Participação de cada indexador na dívida mobiliária federal interna em mercado (posição em carteira), % do total."],
       ["Fonte", "BCB/SGS 4173 (câmbio), 4174 (TR), 4175 (IGP-M), 4176 (IGP-DI), 4177 (Selic), 4178 (prefixado), 4179 (TJLP) e 4180 (outros)."],
-      ["Tratamento", "O SGS não publica a parcela atrelada ao IPCA; ela é obtida por resíduo:" + eq("IPCA = 100 − soma dos demais indexadores")],
+      ["Tratamento", "O SGS não publica a parcela atrelada ao IPCA; ela é obtida por resíduo, sendo <math><msub><mi>w</mi><mi>k</mi></msub></math> a participação do indexador <math><mi>k</mi></math>:" + eq(EQ.ipca)],
       ["Leitura", "A parcela em Selic repassa variações da taxa básica ao custo da dívida no mesmo mês; prefixados e IPCA, apenas na rolagem."],
     ]) },
     "g-rtn": { k: "RTN", t: "Receita líquida e despesa total do Governo Central", c: () => notas([
@@ -947,15 +991,18 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
       ["Ressalva", "O pico de 2020 reflete as despesas extraordinárias da pandemia."],
     ]) },
     "g-heat": { k: "Sustentabilidade", t: "Superávit primário de estabilização", c: () => notas([
-      ["Fórmula", eq("s* = d · (r − g)/(1 + g)") + "Em estado estacionário, equivalente a s* = d · (i − γ)/(1 + γ) em termos nominais."],
-      ["Variáveis", "d: dívida bruta em % do PIB; r: juro real implícito da dívida, deflacionado pelo deflator do PIB; g: crescimento real do PIB."],
+      ["Fórmula", eq(EQ.sstar) + "Estado estacionário; a forma real e a nominal são equivalentes."],
+      ["Variáveis", "<math><mi>d</mi></math>: dívida bruta em % do PIB; <math><mi>r</mi></math>: juro real implícito da dívida, deflacionado pelo deflator do PIB; <math><mi>g</mi></math>: crescimento real do PIB; <math><mi>i</mi></math> e <math><mi>γ</mi></math>: os equivalentes nominais."],
       ["Leituras", "A tabela abaixo do gráfico traduz cada posição do debate em (d, r, g). Os parâmetros de Lara Resende e Nogueira Batista Jr. são interpretação deste painel."],
       ["Referência", "IFI, RAF 117, Tabela 22, com d = 78,6% (dez/2025)."],
     ]) },
     "g-sim": { k: "Cenários", t: "Trajetória simulada da DBGG até 2035", c: () => {
       const pars = CENARIOS.map(c => `<tr><td><span class="pt" style="background:${tok(c.cor)}"></span>${c.nome}</td><td class="n">${trilha(c.selic, [0, 1, 3, 8])}</td><td class="n">${trilha(c.prim, [0, 1, 3, 8])}</td><td class="n">${trilha(c.ipca, [0, 1, 3, 8])}</td><td class="n">${trilha(c.g, [0, 1, 3, 8])}</td></tr>`).join("");
       return notas([
-        ["Dinâmica", eq("d<sub>t</sub> = d<sub>t−1</sub> · (1 + i<sub>t</sub>)/(1 + γ<sub>t</sub>) − s<sub>t</sub>") + eq("i<sub>t</sub> = i<sub>t−1</sub> + ρ · (Selic<sub>t</sub> + spread − i<sub>t−1</sub>)") + eq("1 + γ<sub>t</sub> = (1 + g<sub>t</sub>) · (1 + IPCA<sub>t</sub> + 0,6 p.p.)") + "Juros do ano: d<sub>t−1</sub> · i<sub>t</sub>/(1 + γ<sub>t</sub>); resultado nominal = s<sub>t</sub> − juros."],
+        ["Dinâmica da dívida", eq(EQ.sim1) + "<math><msub><mi>d</mi><mi>t</mi></msub></math>: DBGG em % do PIB; <math><msub><mi>s</mi><mi>t</mi></msub></math>: resultado primário em % do PIB."],
+        ["Custo da dívida", eq(EQ.sim2) + "<math><mi>ρ</mi></math>: fração da distância entre a Selic (mais spread) e o custo corrente que é repassada a cada ano."],
+        ["PIB nominal", eq(EQ.sim3) + "<math><msub><mi>g</mi><mi>t</mi></msub></math>: crescimento real; <math><msub><mi>π</mi><mi>t</mi></msub></math>: IPCA; <math><mi>δ</mi></math>: diferença entre o deflator do PIB e o IPCA."],
+        ["Juros e nominal", eq(EQ.sim4)],
         ["Condições iniciais", `DBGG de fim de 2026 projetada pelo Focus (${fmt(D0)}% do PIB); custo inicial igual à taxa implícita da DBGG em ${mesAno(uI.d)} (${fmt(I0, 2)}%); Selic de partida do cenário próprio: ${fmt(SELIC0, 2)}%.`],
         ["Hipóteses de juros", lista([
           `<b>Calibrada ao Focus</b> (padrão): ρ = 0,75 e spread de ${fmt(HIP.focus.sp, 2)} p.p., obtido por mínimos quadrados para reproduzir a DBGG do Focus de 2027 a 2030. O spread negativo indica que, nas projeções de mercado, o custo líquido da dívida bruta fica abaixo da Selic, pois os ativos do governo também são remunerados.`,
